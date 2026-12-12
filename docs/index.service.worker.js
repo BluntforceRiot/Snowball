@@ -1,5 +1,5 @@
 const prefix = 'snowball-' + self.registration.scope + '-';
-const name = prefix + '61c10cea4c0cf4';
+const name = prefix + 'a510dd51d29ad2';
 const assets = ["index.144x144.png", "index.180x180.png", "index.512x512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.engine.bin", "index.html", "index.icon.png", "index.js", "index.manifest.json", "index.offline.html", "index.pck", "index.png"];
 const urls = new Set(assets.map(a => new URL(a, self.registration.scope).href));
 self.addEventListener('install', event => event.waitUntil((async () => {

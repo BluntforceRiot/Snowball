@@ -1,27 +1,47 @@
+[![Snowball — Santa bowls on Lake Superior under the northern lights](docs/downloads/images/snowball.png)](https://bluntforceriot.github.io/Snowball/downloads/)
+
 # Snowball
 
-**[Play in your browser](https://bluntforceriot.github.io/Snowball/)** · [Downloads](https://github.com/BluntforceRiot/Snowball/releases/latest) · [Controls and iPad setup](Snowball-Guide.md) · [Gameplay with sound](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Gameplay-60fps.mp4)
+**[Play free in your browser](https://bluntforceriot.github.io/Snowball/)** · **[Download Snowball](https://bluntforceriot.github.io/Snowball/downloads/)** · [Watch 34 seconds with sound](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Gameplay-60fps.mp4) · [Player guide](Snowball-Guide.md)
 
-Ten snowmen have a lot to say about Santa’s bowling. Take them on beneath the northern lights on a frozen stretch of Lake Superior. Keep an eye out for the hare.
+> “Take your time. We melt in April.”
 
-[![Santa lines up a shot against ten snowmen on the frozen lane](media/lane.png)](https://bluntforceriot.github.io/Snowball/)
+Santa brought his sled to the Keweenaw. Ten snowmen brought opinions about his bowling. Line up a shot on the ice, listen for the heckling and keep an eye on the hare.
+
+Snowball is a free, independent holiday bowling game inspired by the old *Elf Bowling*. Play ten frames on a frozen stretch of Lake Superior. Scores and settings stay on your device.
+
+## Get the game
+
+| Platform | Download and play |
+| --- | --- |
+| Windows x64 | **[Game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Windows.zip)** · Choose **Extract All**, then open `Snowball Launcher.exe`. The [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.exe) also runs by itself. |
+| Debian x86-64 | **[Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/snowball-bowling_1.1.0_amd64.deb)** · Install and open Snowball from Games. |
+| Linux x86-64 | **[Portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.x86_64)** · Mark the file executable and open it. |
+| iPad and browsers | **[Open the game](https://bluntforceriot.github.io/Snowball/)** · Turn sideways and tap Play. In Safari, use **Share → Add to Home Screen** for an icon. |
+
+The Windows downloads are unsigned. Choose **Compatibility mode** in the launcher if the normal graphics mode won’t open. We tested the Windows build under Wine and touch and offline play in Linux WebKit. Physical Windows PCs and iPads remain untested.
+
+The web game starts with **Family voices** enabled. On desktop, turn it on in Settings for milder jokes and captions. [All release files and checksums](https://github.com/BluntforceRiot/Snowball/releases/tag/v1.1.0) · [Cover art and screenshots](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Press-Kit.zip)
 
 ## First frame
 
-Wait for the gold marker to cross your target. Press **Space** or tap **Roll** to lock your shot. Switch hands with **H**. Choose a left hook, straight shot or right hook with **Q**, **W** or **E**. Tap the pin map or press **C** for a closer look.
+[![Santa lining up a shot with the timing marker and hand controls visible](docs/downloads/images/lane.jpg)](https://bluntforceriot.github.io/Snowball/)
 
-**New in 1.1** — Watch the marker on each fresh rack. The pace changes slightly, then stays steady for a spare attempt. A glancing blow can leave a corner snowman standing. Line up the dotted path with the survivors and finish the frame.
+Wait for the gold marker to cross your target. Press **Space** or tap **Roll**. Switch hands with **H**. Use **Q**, **W** or **E** to choose a left hook, straight ball or right hook. Tap the pin map or press **C** for a closer look.
 
 **Standard** shows the ball’s path. **Hard** hides it and adds small variations, with an occasional wild release or early hook. Both modes use ten-pin scoring, including bonus balls in the final frame.
 
-| Platform | Start playing |
-| --- | --- |
-| iPad, tablet or desktop browser | [Launch Snowball](https://bluntforceriot.github.io/Snowball/) in landscape. Use Safari’s **Add to Home Screen** on iPad. |
-| Windows x64 | [Download Snowball.exe](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.exe) |
-| Debian x86-64 | [Download the Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/snowball-bowling_1.1.0_amd64.deb) |
-| Linux x86-64 | [Download the portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.x86_64) and mark it executable. |
+| The ride in | “Not the face!” | One left for the spare |
+| :---: | :---: | :---: |
+| [![Santa arriving by snowmobile](docs/downloads/images/arrival.jpg)](docs/downloads/images/arrival.jpg) | [![The ball bearing down on ten snowmen](docs/downloads/images/incoming.jpg)](docs/downloads/images/incoming.jpg) | [![A lone snowman in an orange scarf](docs/downloads/images/nine.jpg)](docs/downloads/images/nine.jpg) |
 
-The web game starts with **Family voices** enabled. On desktop, turn it on in Settings to filter the rougher jokes and captions. Scores and settings stay on the device. The [player guide](Snowball-Guide.md) includes graphics presets, offline play and test results.
+**New in 1.1** — A glancing blow can leave a corner snowman standing. The marker changes speed slightly on each fresh rack and holds that pace for the spare. The [player guide](Snowball-Guide.md) covers graphics presets, offline play and test results.
+
+## Remember Elf Bowling?
+
+[Download the original 1999 Windows ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Elf-Bowling_Win_EN.zip) · [Check its SHA-256](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/SHA256SUMS-Extras.txt)
+
+*Elf Bowling* © 1999 NVision Design, Inc. Its title screen says “Distribute freely without modification.” This separate archive is unchanged. Compatibility with modern systems varies. Snowball runs independently and has no affiliation with NVision Design.
 
 ## Desktop and web builds
 
@@ -40,7 +60,9 @@ python3 work/qa/webpack.py work/export/web work/pages/Snowball
 
 `webpack.py` compresses the engine, generates the self-contained offline cache and keeps the files small enough for GitHub’s browser uploader. Serve the entire `work/pages/Snowball` directory over HTTPS or use `python3 -m http.server 8777 --bind 127.0.0.1 --directory work/pages` locally and visit `http://127.0.0.1:8777/Snowball/`.
 
-The checked-in `docs/` folder is the GitHub Pages build. Serve it directly for a preview or replace it with the contents of a fresh `work/pages/Snowball` build, including `.nojekyll`.
+The checked-in `docs/` folder is the GitHub Pages build. Refresh the playable files with `python3 work/qa/webpack.py work/export/web docs`. Preserve the separate `docs/downloads/` directory for the download page, cover art and screenshots. The offline game cache excludes that directory.
+
+For the optional [Windows launcher](launcher/windows/README.md), build with MinGW-w64 and run `python3 launcher/windows/package.py` after exporting the game.
 
 The desktop builds embed the game pack. On Debian, copy `work/export/native/Snowball.x86_64` into `outputs` and run `python3 work/qa/package_linux.py` with dpkg-deb and desktop-file-utils installed. Adding `--menu` installs the current user’s copy as well.
 

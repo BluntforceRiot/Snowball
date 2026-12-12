@@ -7,7 +7,7 @@ Santa has one ball, ten loud snowmen and a frozen lane on Lake Superior. Wait fo
 - **Browser or iPad** — [Open Snowball](https://bluntforceriot.github.io/Snowball/) and tap Play to start the sound. Use landscape orientation.
 - **Debian x86-64** — Open `snowball-bowling_1.1.0_amd64.deb` with the package installer and launch Snowball from Games.
 - **Portable Linux x86-64** — Make `Snowball.x86_64` executable in Properties, then run it.
-- **Windows x64** — Launch `Snowball.exe`. This standalone build is unsigned. If Vulkan won’t start, try `.\Snowball.exe --rendering-method gl_compatibility --rendering-driver opengl3` in PowerShell from the download folder.
+- **Windows x64** — Download the [game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Windows.zip). Choose **Extract All**, keep both programs together, then open `Snowball Launcher.exe`. Choose **Full screen** if desired. If the game won’t start, select **Compatibility mode** to use OpenGL. You can also run the [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.exe) directly. Both Windows programs are unsigned.
 
 [Find all downloads and checksums on GitHub](https://github.com/BluntforceRiot/Snowball/releases/latest).
 
@@ -87,7 +87,7 @@ On Linux, with VSync disabled for measurement, the 1920 × 1080 test started at 
 
 - The scoring tests returned 300 for a perfect game, 150 for a game of five-pin spares, and 167 for a mixed game. Ten-frame simulations also completed in both modes.
 - In 100,000 simulated Hard right hooks, 651 had wild releases and 609 gripped early. Standard applies no random release error.
-- The Linux package was unpacked, checked against its file hashes and compared with the portable executable. The Windows build was exercised under Wine in OpenGL mode. Physical Windows hardware has not been tested.
+- The Linux package was unpacked, checked against its file hashes and compared with the portable executable. The Windows game and launcher were exercised under Wine in OpenGL mode. Physical Windows hardware has not been tested.
 - The web release uses single-threaded WebAssembly with WebGL 2. See [Godot’s web export notes](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) for platform limitations.
 
 ## Credits
