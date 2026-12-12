@@ -1,0 +1,28 @@
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#071528;color:#fff9ea}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 12% 8%,#0b424f,transparent 61%),linear-gradient(158deg,#0b2442,#06142e 80%);min-height:100svh;display:grid;place-items:center}
+main{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:clamp(30px,5vw,88px);width:min(92%,1400px);padding:46px 0}
+img{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 16px 40px #020b2166}
+.actions,nav,.pagers{display:flex;align-items:center;gap:9px}
+.actions{margin:26px 0 20px}
+button,.actions a{flex:1;font:750 1rem system-ui;min-height:46px;border-radius:12px;cursor:pointer;border:1px solid #74bcd455;text-decoration:none;text-align:center;padding:9px;color:#fff8e6;background:#122e4c}
+.actions a{font-size:1.125rem;padding:14px 6px}
+.actions a:first-child{background:#ffcf66;border-color:#ffe4a2;color:#081e37}
+button[aria-pressed=true]{color:#071930;background:#79f1da}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+a:hover,button:hover:enabled{filter:brightness(1.14)}
+h1{margin:0 0 23px;font-size:clamp(2rem,3.6vw,3.8rem);line-height:1.1;letter-spacing:-.05em}
+p{color:#c0ddf3;line-height:1.55;margin:0;font-size:1rem}
+.scores{min-height:356px;display:grid;align-items:start;margin:15px 0 5px}
+.scores p{align-self:center;text-align:center;background:#132d4966;padding:32px 12px;border-radius:18px}
+table{width:100%;border-collapse:collapse;text-align:left;line-height:1.2}
+th{font-size:.9rem;color:#acc7e2;font-weight:600}
+th,td{padding:14px 5px;border-bottom:1px solid #acd1ff2d}
+td{font-size:1.1rem;font-weight:700;font-variant-numeric:tabular-nums}
+td:last-child,th:last-child{text-align:right}
+.normal{color:#7beed7}.hard,.gold{color:#ffcf66}
+.pagers button{font-size:.925rem}.pagers span{flex:1;text-align:center;font-size:.9rem}
+.note{margin-top:16px}
+@media(max-width:880px){main{grid-template-columns:1fr;width:min(94%,640px);gap:22px;padding:16px 0 26px}.actions{margin:15px 0}.banner p{display:none}.scores{min-height:0}.scores p{margin:22px 0}h1{text-align:center;font-size:2.1rem;margin:0 0 17px}img{border-radius:14px}}
+@media(max-width:500px){td,th{font-size:clamp(.79rem,3.65vw,1rem);padding:14px 2px}.pagers button,.pagers span{font-size:.875rem;padding:6px 3px}.actions a{font-size:1rem;padding:11px 3px}}

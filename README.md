@@ -8,20 +8,28 @@
 
 Santa brought his sled to the Keweenaw. Ten snowmen brought opinions about his bowling. Line up a shot on the ice, listen for the heckling and keep an eye on the hare.
 
-Snowball is a free, independent holiday bowling game inspired by the old *Elf Bowling*. Play ten frames on a frozen stretch of Lake Superior. Scores and settings stay on your device.
+Snowball is a free, independent holiday bowling game inspired by the old *Elf Bowling*. Play ten frames on a frozen stretch of Lake Superior. Your personal bests and settings stay on your device. You choose whether to share a score.
 
 ## Get the game
 
 | Platform | Download and play |
 | --- | --- |
-| Windows x64 | **[Game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Windows.zip)** · Choose **Extract All**, then open `Snowball Launcher.exe`. The [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.exe) also runs by itself. |
-| Debian x86-64 | **[Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/snowball-bowling_1.1.0-1_amd64.deb)** · Install and open Snowball from Games. |
-| Linux x86-64 | **[Portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.x86_64)** · Mark the file executable and open it. |
+| Windows x64 | **[Game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/Snowball-Windows.zip)** · Choose **Extract All**, then open `Snowball Launcher.exe`. The [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/Snowball.exe) also runs by itself. |
+| Debian x86-64 | **[Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/snowball-bowling_1.2.0-1_amd64.deb)** · Install and open Snowball from Games. |
+| Linux x86-64 | **[Portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/Snowball.x86_64)** · Mark the file executable and open it. |
 | iPad and browsers | **[Open the game](https://bluntforceriot.github.io/Snowball/)** · Turn sideways and tap Play. In Safari, use **Share → Add to Home Screen** for an icon. |
 
 The Windows downloads are unsigned. Choose **Compatibility mode** in the launcher if the normal graphics mode won’t open. We tested the Windows build under Wine and touch and offline play in Linux WebKit. Physical Windows PCs and iPads remain untested.
 
-The web game starts with **Family voices** enabled. On desktop, turn it on in Settings for milder jokes and captions. [All release files and checksums](https://github.com/BluntforceRiot/Snowball/releases/tag/v1.1.0) · [Cover art and screenshots](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Press-Kit.zip)
+The web game starts with **Family voices** enabled. On desktop, turn it on in Settings for milder jokes and captions. [All release files and checksums](https://github.com/BluntforceRiot/Snowball/releases/tag/v1.2.0) · [Cover art and screenshots](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Press-Kit.zip)
+
+## World leaderboard
+
+Once the last snowman falls (or dodges), choose **Yes, enter name** to see where you rank. Enter a first name or nickname of up to 12 letters and select **Post score**. Choose **No thanks** or **Play again** to keep that game private.
+
+[Check the standings](https://snowball-scoreboard.landslidedefeater.chatgpt.site/) in your browser or open **Leaderboard** in the game. See everyone together or switch to **Normal** or **Hard**. Equal scores share a rank. The game keeps the highest score you post under each name and mode on that device. Use **Your scores** to remove a post.
+
+The [player guide](Snowball-Guide.md#sharing-a-score) covers privacy and shared devices. The [leaderboard source](leaderboard/) includes the ranking logic, database schema and local tests.
 
 ## First frame
 
@@ -29,13 +37,13 @@ The web game starts with **Family voices** enabled. On desktop, turn it on in Se
 
 Wait for the gold marker to cross your target. Press **Space** or tap **Roll**. Switch hands with **H**. Use **Q**, **W** or **E** to choose a left hook, straight ball or right hook. Tap the pin map or press **C** for a closer look.
 
-**Standard** shows the ball’s path. **Hard** hides it and adds small variations, with an occasional wild release or early hook. Both modes use ten-pin scoring, including bonus balls in the final frame.
+**Normal** shows the ball’s path. **Hard** hides it and adds small variations, with an occasional wild release or early hook. Both modes use ten-pin scoring, including bonus balls in the final frame.
 
 | The ride in | “Not the face!” | One left for the spare |
 | :---: | :---: | :---: |
 | [![Santa arriving by snowmobile](docs/downloads/images/arrival.jpg)](docs/downloads/images/arrival.jpg) | [![The ball bearing down on ten snowmen](docs/downloads/images/incoming.jpg)](docs/downloads/images/incoming.jpg) | [![A lone snowman in an orange scarf](docs/downloads/images/nine.jpg)](docs/downloads/images/nine.jpg) |
 
-**New in 1.1** — A glancing blow can leave a corner snowman standing. The marker changes speed slightly on each fresh rack and holds that pace for the spare. The [player guide](Snowball-Guide.md) covers graphics presets, offline play and test results.
+A glancing blow can leave a corner snowman standing. The marker changes speed slightly on each fresh rack and holds that pace for the spare. The [player guide](Snowball-Guide.md) covers graphics presets, offline play and test results.
 
 ## Remember Elf Bowling?
 
@@ -60,7 +68,7 @@ python3 work/qa/webpack.py work/export/web work/pages/Snowball
 
 `webpack.py` compresses the engine, generates the self-contained offline cache and keeps the files small enough for GitHub’s browser uploader. Serve the entire `work/pages/Snowball` directory over HTTPS or use `python3 -m http.server 8777 --bind 127.0.0.1 --directory work/pages` locally and visit `http://127.0.0.1:8777/Snowball/`.
 
-The checked-in `docs/` folder is the GitHub Pages build. Refresh the playable files with `python3 work/qa/webpack.py work/export/web docs`. Preserve the separate `docs/downloads/` directory for the download page, cover art and screenshots. The offline game cache excludes that directory.
+The checked-in `docs/` folder is the GitHub Pages build. Refresh the playable files with `python3 work/qa/webpack.py work/export/web docs`. Preserve the separate `docs/downloads/` directory for the download page, cover art and screenshots. The offline game cache excludes that directory and the leaderboard. The official board accepts web requests from the published game origin. For a fork, see the [local API setup](leaderboard/README.md).
 
 For the optional [Windows launcher](launcher/windows/README.md), build with MinGW-w64 and run `python3 launcher/windows/package.py` after exporting the game.
 

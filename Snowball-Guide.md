@@ -1,17 +1,33 @@
-# Snowball 1.1
+# Snowball 1.2
 
 Santa has one ball, ten loud snowmen and a frozen lane on Lake Superior. Wait for the gold marker to sweep across the meter. Press **Space** or tap **Roll** as it crosses your target. The release locks immediately. The swing and the roll follow.
 
 ## Start playing
 
 - **Browser or iPad** — [Open Snowball](https://bluntforceriot.github.io/Snowball/) and tap Play to start the sound. Use landscape orientation.
-- **Debian x86-64** — Open `snowball-bowling_1.1.0-1_amd64.deb` with the package installer and launch Snowball from Games.
+- **Debian x86-64** — Open `snowball-bowling_1.2.0-1_amd64.deb` with the package installer and launch Snowball from Games.
 - **Portable Linux x86-64** — Make `Snowball.x86_64` executable in Properties, then run it.
-- **Windows x64** — Download the [game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Windows.zip). Choose **Extract All**, keep both programs together, then open `Snowball Launcher.exe`. Choose **Full screen** if desired. If the game won’t start, select **Compatibility mode** to use OpenGL. You can also run the [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.exe) directly. Both Windows programs are unsigned.
+- **Windows x64** — Download the [game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/Snowball-Windows.zip). Choose **Extract All**, keep both programs together, then open `Snowball Launcher.exe`. Choose **Full screen** if desired. If the game won’t start, select **Compatibility mode** to use OpenGL. You can also run the [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/Snowball.exe) directly. Both Windows programs are unsigned.
 
 [Find all downloads and checksums on GitHub](https://github.com/BluntforceRiot/Snowball/releases/latest).
 
-Your first game after launch opens with a ride into the lodge. Press Space or tap **Skip** to go straight to the lane. During play, pause before switching windows. Scores and settings stay on that device or browser.
+Your first game after launch opens with a ride into the lodge. Press Space or tap **Skip** to go straight to the lane. During play, pause before switching windows. Your personal bests and settings stay on that device or browser.
+
+## Sharing a score
+
+After ten frames, Snowball asks **“Submit your score to see where you rank?”**
+
+- **No thanks** skips sharing. You can also go straight to **Play again** or **Main menu**. Unshared games stay private, including your older personal bests.
+- **Yes, enter name** opens the keyboard. Enter a first name or nickname using 1 to 12 letters. A nickname is a good choice on a public board. You can still cancel.
+- **Post score** shares the name, score and difficulty. Your row is highlighted with your rank in that mode. Higher scores move up the list. Ties share a rank.
+
+Find the [world leaderboard](https://snowball-scoreboard.landslidedefeater.chatgpt.site/) from the title screen or a browser. Filter by **Normal** or **Hard** to compare games with the same rules. **All scores** ranks both modes together. You can play offline. Browsing, posting and removing a score need a connection. If a post times out, check the board or retry from the results screen. Snowball never posts automatically.
+
+Use the same nickname on the same device and in the same browser or app to update your best shared score for each mode. Choose different names for people sharing a device. People with the same name on different devices can have separate entries.
+
+To take down a score, open **Leaderboard → Your scores → Remove** on the device you used to post it and confirm. This keeps your private personal best. Remove any unwanted scores before clearing browser data or deleting your save. The device stores the random key used to update or remove each entry. Anyone using the same save can manage those entries.
+
+When you post, the service receives your name, score, mode, rolls and the editing key. It recalculates your total and stores the public result, an entry number and a digest of the key. The board is for friendly competition. It cannot prove how a game was played.
 
 ## Controls
 
@@ -26,7 +42,7 @@ Your first game after launch opens with a ride into the lodge. Press Space or ta
 | Fullscreen on desktop | F11 or Alt + Enter | Tap the corners icon on the title screen |
 | Show the frame rate | F3 | Settings → Graphics → FPS counter |
 
-**Standard** shows a dotted path. Wait for the marker to cross the center for a straight strike. A hook bends late, so start on the other side of your target. The release locks the instant you press or tap. The game adds no random error in Standard.
+**Normal** shows a dotted path. Wait for the marker to cross the center for a straight strike. A hook bends late, so start on the other side of your target. The release locks the instant you press or tap. The game adds no random error in Normal.
 
 **On each fresh rack**, the meter moves at a slightly different speed. Watch it travel before you roll. A weak clip can leave a snowman standing. On the spare attempt, the speed stays the same and the guide reaches the nearest remaining row. Tap the pin map or press **C** for a closer look.
 
@@ -55,11 +71,11 @@ The interface stays at display resolution. The 3D models, animation, lights and 
 3. Open the new icon online. Let the game finish loading and tap **Play**. The game caches its files for later offline play. If the browser clears them, open it online again.
 4. Start with **Settings → Graphics → Smooth** and a **60 FPS** limit. Try **Fast** if the tablet gets warm or stutters.
 
-For self-hosting, unpack `Snowball-iPad-GitHub-Pages.zip` on an HTTPS server, preserving all files in the same directory. The browser needs to load the page from a web server. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) covers publishing a branch or folder.
+For self-hosting, unpack `Snowball-iPad-GitHub-Pages.zip` on an HTTPS server, preserving all files in the same directory. The browser needs to load the page from a web server. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) covers publishing a branch or folder. Other web hosts can run the game offline after caching it. To support online rankings at a different origin, follow the [leaderboard setup](https://github.com/BluntforceRiot/Snowball/tree/main/leaderboard).
 
-## Updating from 1.0
+## Updating from an earlier version
 
-On desktop, replace the portable file or install the new Debian package. Quit and reopen Snowball. In a browser or on iPad, open the game while online and let it finish loading. Reopen it once so the new offline copy takes over. Check **Settings → Credits** for version **1.1.0**. Existing scores and settings use the same save location.
+On desktop, replace the portable file or install the new Debian package. Quit and reopen Snowball. In a browser or on iPad, open the game while online and let it finish loading. Reopen it once so the new offline copy takes over. Check **Settings → Credits** for version **1.2.0**. Existing scores and settings use the same save location.
 
 ## Balance checks
 
@@ -86,7 +102,7 @@ On Linux, with VSync disabled for measurement, the 1920 × 1080 test started at 
 ## Build checks for 1.1
 
 - The scoring tests returned 300 for a perfect game, 150 for a game of five-pin spares, and 167 for a mixed game. Ten-frame simulations also completed in both modes.
-- In 100,000 simulated Hard right hooks, 651 had wild releases and 609 gripped early. Standard applies no random release error.
+- In 100,000 simulated Hard right hooks, 651 had wild releases and 609 gripped early. Normal applies no random release error.
 - The Linux package was unpacked, checked against its file hashes and compared with the portable executable. The Windows game and launcher were exercised under Wine in OpenGL mode. Physical Windows hardware has not been tested.
 - The web release uses single-threaded WebAssembly with WebGL 2. See [Godot’s web export notes](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) for platform limitations.
 

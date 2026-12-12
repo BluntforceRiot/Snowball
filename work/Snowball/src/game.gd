@@ -21,6 +21,7 @@ var wildlife:=Wildlife.new()
 var effects:=Details.new()
 var audio:=Sound.new()
 var hud:=Interface.new()
+var board:=preload("res://src/leaderboard.gd").new()
 var pins:Array[Node3D]=[]
 var rink:=Rink.new()
 var card:=Scorecard.new()
@@ -78,6 +79,8 @@ func _ready() -> void:
 	show_fps=config.get_value("video","counter",false)
 	for key in ["muted","voices_on","music_on","captions_on","family"]:
 		audio.set(key,config.get_value("audio",key,audio.get(key)))
+	board.game=self
+	add_child(board)
 	add_child(audio)
 	scene.build(self)
 	santa.build(scene)
@@ -121,7 +124,7 @@ func _save() -> void:
 
 func show_screen(next:String)->void:
 	screen=next
-	var at_title:=next=="title" or (next in ["help","settings","credits","video"] and return_to=="title")
+	var at_title:=next=="title" or (next in ["help","settings","credits","video","scores"] and return_to=="title")
 	scene.visible=not at_title or warm_frames>0
 	scene.canvas.visible=not at_title
 	audio.title=at_title
@@ -158,6 +161,7 @@ func _notification(what:int)->void:
 
 func start(intro:bool=false) -> void:
 	card=Scorecard.new()
+	board.new_game()
 	clock=0.
 	phase="aim"
 	streak=0
@@ -431,6 +435,9 @@ func _input(event:InputEvent)->void:
 		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
+	if screen=="scores":
+		board.key(event)
+		return
 	var key:int=event.keycode
 	if key==KEY_ESCAPE:
 		action("back")
@@ -464,8 +471,18 @@ func _input(event:InputEvent)->void:
 
 
 func action(cmd:String)->void:
+	if screen=="scores":
+		board.action(cmd)
+		return
 	var ready:=screen=="play" and phase=="aim"
 	match cmd:
+		"leaderboard":
+			board.open(false)
+		"submit":
+			if screen=="finished" and not board.posted:
+				board.open(true)
+		"decline":
+			board.skipped=true
 		"play":
 			start(true)
 		"skip":

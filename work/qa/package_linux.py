@@ -45,7 +45,7 @@ entry=menu/(app+'.desktop')
 entry.write_text(desktop('/usr/games/snowball',app))
 sp.run(['desktop-file-validate',entry],check=True)
 for f in list((src/'licenses').glob('*.txt'))+list((src/'assets/type').glob('*.txt')):
-    copy(f,doc/f.name)
+    (doc/f.name).write_bytes(f.read_bytes().replace(b"\r\n",b"\n"))
 (doc/'copyright').write_text((src/'licenses/ACKNOWLEDGMENTS.txt').read_text()+'\n'+(src/'licenses/LICENSE.txt').read_text())
 (doc/'changelog.Debian.gz').write_bytes(gzip.compress(changelog.encode(),mtime=0))
 (man/'snowball.6.gz').write_bytes(gzip.compress((packaging/'snowball.6').read_bytes(),mtime=0))
@@ -64,7 +64,7 @@ Depends: libc6 (>= 2.31), libstdc++6, libgl1, libvulkan1, libx11-6, libxcursor1,
 Recommends: mesa-vulkan-drivers | vulkan-icd
 Description: Snowball holiday bowling in the Keweenaw
  Bowl for ten snowmen as Santa in a snowy, lantern-lit rink.
- Includes Standard and Hard modes, original dialogue, music,
+ Includes Normal and Hard modes, original dialogue, music,
  animated wildlife, and keyboard, mouse and touch controls.
 """)
 for path in [stage, *stage.rglob('*')]:

@@ -1,3 +1,10 @@
+snowball-bowling (1.2.0-1) unstable; urgency=medium
+
+  * Add an optional online leaderboard with Normal and Hard standings.
+  * Keep scores private by default and support removing posts from the game.
+
+ -- BluntforceRiot <129480605+BluntforceRiot@users.noreply.github.com>  Sat, 12 Dec 2026 01:00:00 -0500
+
 snowball-bowling (1.1.0-1) unstable; urgency=medium
 
   * Use standard directory and data file permissions in the desktop package.

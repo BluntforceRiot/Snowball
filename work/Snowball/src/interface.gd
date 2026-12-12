@@ -146,7 +146,7 @@ func _draw()->void:
 	bounds=size
 	buttons.clear()
 	var screen:String=game.screen
-	if screen=="title" or (screen in ["help","settings","credits","video"] and game.return_to=="title"):
+	if screen=="title" or (screen in ["help","settings","credits","video","scores"] and game.return_to=="title"):
 		_title(screen=="title")
 	else:
 		_snow()
@@ -157,6 +157,8 @@ func _draw()->void:
 			_score()
 			if screen=="play":
 				_lane()
+	if screen=="scores":
+		game.board.view.draw(self,game.board)
 	if screen in ["settings","pause","finished","help","credits","video"]:
 		_sheet(screen)
 	if game.show_fps:
@@ -197,13 +199,14 @@ func _title(controls:bool)->void:
 	panel(selection,MINT,13)
 	buttons["standard"]=Rect2(x,y,196,60)
 	buttons["hard"]=Rect2(x+196,y,196,60)
-	label("Standard",Vector2(x+98,y+30),22,ICE if game.hard else INK,heavy)
+	label("Normal",Vector2(x+98,y+30),22,ICE if game.hard else INK,heavy)
 	label("Hard",Vector2(x+294,y+30),22,INK if game.hard else ICE,heavy)
 	pill("play",Rect2(x,y+78,392,77),"Play",true,36)
 	pill("help",Rect2(x,y+179,189,55),"How to play",false,21)
 	pill("settings",Rect2(x+203,y+179,189,55),"Settings",false,21)
+	pill("leaderboard",Rect2(x,y+251,392,56),"Leaderboard",false,23)
 	if game.best()>0:
-		label("Personal best   %d"%game.best(),Vector2(c.x,y+277),23,GOLD,heavy,6)
+		label("Personal best   %d"%game.best(),Vector2(c.x,y+344),23,GOLD,heavy,6)
 	if OS.has_feature("web"):
 		icon("mute",Vector2(bounds.x-60,53),"mute")
 		return
@@ -237,7 +240,7 @@ func _score()->void:
 	label(str(card.total()),Vector2(total_x,base.y+61),38,SNOW,heavy)
 	var badge:=Rect2(32,30,202,80)
 	panel(badge,TRANSLUCENT,18,EDGE,2)
-	label(("HARD" if game.hard else "STANDARD")+"   /   "+("L" if game.lefty else "R")+"H",Vector2(133,53),16,MINT,heavy)
+	label(("HARD" if game.hard else "NORMAL")+"   /   "+("L" if game.lefty else "R")+"H",Vector2(133,53),16,MINT,heavy)
 	label("Frame %d   ·   Ball %d"%[game.frame+1,game.ball_number],Vector2(133,83),20,SNOW,heavy)
 	if game.screen=="play":
 		icon("mute",Vector2(bounds.x-134,65),"mute")
@@ -386,12 +389,19 @@ func _sheet(page:String)->void:
 		return
 	elif page=="finished":
 		var final_score:int=game.card.total()
-		label(str(final_score),c-Vector2(0,117),108,GOLD,heavy)
-		label("STRIKES    %d        SPARES    %d"%[game.strikes,game.spares],c-Vector2(0,18),23,SNOW,heavy)
-		var mode:="Hard" if game.hard else "Standard"
-		label(mode+" best    "+str(game.best()),c+Vector2(0,43),24,MINT)
-		pill("play",Rect2(x,y+107,494,77),"Play again",true,30)
-		back="Main menu"
+		var mode:="Hard" if game.hard else "Normal"
+		label(str(final_score),c-Vector2(0,139),94,GOLD,heavy)
+		label("STRIKES    %d        SPARES    %d"%[game.strikes,game.spares],c-Vector2(0,52),21,SNOW,heavy)
+		label(mode+" best    "+str(game.best()),c+Vector2(0,-7),23,MINT)
+		if not game.board.posted and not game.board.skipped:
+			label("Submit your score to see where you rank?",c+Vector2(0,58),24,SNOW,heavy)
+			pill("submit",Rect2(x-10,y+99,277,65),"Yes, enter name",true,24)
+			pill("decline",Rect2(x+282,y+99,222,65),"No thanks",false,24)
+		else:
+			pill("leaderboard",Rect2(x,y+60,494,63),"View leaderboard",false,25)
+		pill("play",Rect2(x-10,y+218,251,66),"Play again",game.board.skipped or game.board.posted,24)
+		pill("back",Rect2(x+257,y+218,247,66),"Main menu",false,24)
+		return
 	pill("back",Rect2(x,y+239,494,56),back,page=="help")
 
 

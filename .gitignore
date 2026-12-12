@@ -41,3 +41,7 @@ __pycache__/
 *.cfg.local
 .DS_Store
 Thumbs.db
+
+# Local leaderboard preview
+/leaderboard/.wrangler/
+/leaderboard/node_modules/
