@@ -1,6 +1,6 @@
 # Snowball
 
-**[Play in your browser](https://bluntforceriot.github.io/Snowball/)** · [Downloads](https://github.com/BluntforceRiot/Snowball/releases/latest) · [Controls and iPad setup](Snowball-Guide.md) · [Gameplay with sound](https://github.com/BluntforceRiot/Snowball/releases/download/v1.0.0/Snowball-Gameplay-60fps.mp4)
+**[Play in your browser](https://bluntforceriot.github.io/Snowball/)** · [Downloads](https://github.com/BluntforceRiot/Snowball/releases/latest) · [Controls and iPad setup](Snowball-Guide.md) · [Gameplay with sound](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Gameplay-60fps.mp4)
 
 Ten snowmen have a lot to say about Santa’s bowling. Take them on beneath the northern lights on a frozen stretch of Lake Superior. Keep an eye out for the hare.
 
@@ -10,14 +10,16 @@ Ten snowmen have a lot to say about Santa’s bowling. Take them on beneath the 
 
 Wait for the gold marker to cross your target. Press **Space** or tap **Roll** to lock your shot. Switch hands with **H**. Choose a left hook, straight shot or right hook with **Q**, **W** or **E**. Tap the pin map or press **C** for a closer look.
 
+**New in 1.1** — Watch the marker on each fresh rack. The pace changes slightly, then stays steady for a spare attempt. A glancing blow can leave a corner snowman standing. Line up the dotted path with the survivors and finish the frame.
+
 **Standard** shows the ball’s path. **Hard** hides it and adds small variations, with an occasional wild release or early hook. Both modes use ten-pin scoring, including bonus balls in the final frame.
 
 | Platform | Start playing |
 | --- | --- |
 | iPad, tablet or desktop browser | [Launch Snowball](https://bluntforceriot.github.io/Snowball/) in landscape. Use Safari’s **Add to Home Screen** on iPad. |
-| Windows x64 | [Download Snowball.exe](https://github.com/BluntforceRiot/Snowball/releases/download/v1.0.0/Snowball.exe) |
-| Debian x86-64 | [Download the Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.0.0/snowball-bowling_1.0.0_amd64.deb) |
-| Linux x86-64 | [Download the portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.0.0/Snowball.x86_64) and mark it executable. |
+| Windows x64 | [Download Snowball.exe](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.exe) |
+| Debian x86-64 | [Download the Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/snowball-bowling_1.1.0_amd64.deb) |
+| Linux x86-64 | [Download the portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.x86_64) and mark it executable. |
 
 The web game starts with **Family voices** enabled. On desktop, turn it on in Settings to filter the rougher jokes and captions. Scores and settings stay on the device. The [player guide](Snowball-Guide.md) includes graphics presets, offline play and test results.
 
@@ -47,8 +49,11 @@ The desktop builds embed the game pack. On Debian, copy `work/export/native/Snow
 ```sh
 SNOWBALL_TEST_DIR="$PWD/work/qa" godot --headless --path work/Snowball --script ../qa/physics.gd
 SNOWBALL_TEST_DIR="$PWD/work/qa" godot --headless --path work/Snowball --script ../qa/full.gd
+SNOWBALL_TEST_DIR="$PWD/work/qa" godot --headless --path work/Snowball --script ../qa/balance.gd
 SNOWBALL_TEST_DIR="$PWD/work/qa" godot --path work/Snowball --resolution 1920x1080 --disable-vsync --script ../qa/bench.gd
 ```
+
+The balance test rolls 493 positions per hand and shot type. It checks mirrored leaves, single-pin pickups, and the width of the strike window. It also models different amounts of timing error over a twelve-strike game. The timing model runs only in the test.
 
 To exercise touch controls and offline loading, install Python Playwright with its WebKit runtime. Run `python3 work/qa/tablet.py webkit` against the local server above. Set `SNOWBALL_URL` to test a deployed copy. Captures go to `work/qa/`.
 

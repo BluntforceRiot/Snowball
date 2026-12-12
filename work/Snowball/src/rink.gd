@@ -7,8 +7,18 @@ const HEAD := -6.15
 const START := Vector2(-0.35, 1.8)
 const EDGE := 1.89
 const BALL_RADIUS := 0.357
-const PIN_RADIUS := 0.318
-const BALL_WEIGHT := 3.85
+# The ball meets the tapered waist. Tumbling snowmen hit one another
+# across their wider bases. All masses are relative to one snowman.
+const WAIST_RADIUS := 0.290
+const BASE_RADIUS := 0.310
+const BALL_WEIGHT := 2.30
+const BALL_RESTITUTION := 0.50
+const PIN_RESTITUTION := 0.64
+const TIP_IMPULSE := 1.40
+const SLIDE_DRAG := 3.20
+# Resolve simultaneous contacts in mirrored order for a left-handed throw.
+const RIGHT_ORDER: Array[int] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+const LEFT_ORDER: Array[int] = [0, 2, 1, 5, 4, 3, 9, 8, 7, 6]
 const SPEED := 8.6
 const STEP := 1.0 / 180.0
 const MAX_AIM := 2.46
@@ -21,6 +31,7 @@ var speeds: Array[Vector2] = []
 var hit_times: Array[float] = []
 var spins: Array[Vector2] = []
 var newly_hit: Array[int] = []
+var _order: Array[int] = RIGHT_ORDER
 var origin := START
 var turn := 0
 var mishap := ""
@@ -75,6 +86,7 @@ func rack(full: bool) -> void:
 
 
 func set_hand(left: bool) -> void:
+	_order = LEFT_ORDER if left else RIGHT_ORDER
 	origin=Vector2(-START.x if left else START.x,START.y)
 	position=origin
 
@@ -114,24 +126,32 @@ func _tip(index: int) -> void:
 	newly_hit.append(index)
 	hit_times[index] = time
 	knocked += 1
-	if first_hit < 0.0:
-		first_hit = time
 	spins[index] = speeds[index].normalized()
 
 
 func _hit_ball(index: int) -> void:
 	var offset := points[index] - position
 	var distance := offset.length()
-	if distance > BALL_RADIUS + PIN_RADIUS or distance < 0.00001:
+	var reach := BALL_RADIUS + WAIST_RADIUS
+	if distance > reach or distance < 0.00001:
 		return
 	var normal := offset / distance
 	var closing := (velocity - speeds[index]).dot(normal)
-	if closing <= 0:
+	if closing <= 0.0:
 		return
-	var impulse := normal * (1.49 * closing / (1.0 + 1.0 / BALL_WEIGHT))
-	speeds[index] += impulse
-	velocity -= impulse / BALL_WEIGHT
-	points[index] += normal * (BALL_RADIUS + PIN_RADIUS - distance)
+	# Leave the guided flight on first contact, even if the pin stays up.
+	if first_hit < 0.0:
+		first_hit = time
+	var impulse := (1.0 + BALL_RESTITUTION) * closing / (1.0 + 1.0 / BALL_WEIGHT)
+	if not down[index] and impulse < TIP_IMPULSE:
+		# A graze slides past the planted base without moving the pin.
+		velocity -= normal * closing
+		position -= normal * (reach - distance)
+		return
+	var transfer := normal * impulse
+	speeds[index] += transfer
+	velocity -= transfer / BALL_WEIGHT
+	points[index] += normal * (reach - distance)
 	if not down[index]:
 		_tip(index)
 
@@ -141,28 +161,32 @@ func _hit_pair(i: int, j: int) -> void:
 		return
 	var diff := points[j] - points[i]
 	var distance := diff.length()
-	if distance >= PIN_RADIUS * 2.0 or distance < 0.00001:
+	var overlap := BASE_RADIUS * 2.0 - distance
+	if overlap <= 0.0 or distance < 0.00001:
 		return
 	var normal := diff / distance
 	var closing := (speeds[i] - speeds[j]).dot(normal)
 	if closing < 0.0:
 		return
-	var impulse := normal * (closing * 0.704)
-	if not down[i] and impulse.length() > 1.36:
-		speeds[i] -= impulse
+	var impulse := closing * (1.0 + PIN_RESTITUTION) * 0.5
+	if down[i] != down[j] and impulse < TIP_IMPULSE:
+		# The standing base absorbs a weak push. Separate the moving
+		# snowman completely so the same bump cannot hit again next tick.
+		var moving := i if down[i] else j
+		var away := -normal if down[i] else normal
+		speeds[moving] += away * closing
+		points[moving] += away * overlap
+		return
+	var transfer := normal * impulse
+	speeds[i] -= transfer
+	speeds[j] += transfer
+	if not down[i]:
 		_tip(i)
-	elif down[i]:
-		speeds[i] -= impulse
-	if not down[j] and impulse.length() > 1.36:
-		speeds[j] += impulse
+	if not down[j]:
 		_tip(j)
-	elif down[j]:
-		speeds[j] += impulse
-	var push := normal * (PIN_RADIUS * 2.0 - distance) * 0.51
-	if down[i]:
-		points[i] -= push
-	if down[j]:
-		points[j] += push
+	var push := normal * overlap * 0.5
+	points[i] -= push
+	points[j] += push
 
 
 func _step() -> void:
@@ -180,18 +204,24 @@ func _step() -> void:
 		gutter = true
 		velocity.x = 0.0
 		position.x = signf(position.x) * (EDGE + 0.16)
-	for i in range(10):
+	# Until the first row is in reach there can be no contacts.
+	if gutter or (first_hit < 0.0 and position.y > HEAD + BALL_RADIUS + WAIST_RADIUS):
+		return
+	for i in _order:
 		if not active[i]:
 			continue
 		if down[i]:
 			points[i] += speeds[i] * STEP
-			speeds[i] = speeds[i].move_toward(Vector2.ZERO, STEP * 3.4)
-		if not gutter:
-			_hit_ball(i)
-	for i in range(10):
+			speeds[i] = speeds[i].move_toward(Vector2.ZERO, STEP * SLIDE_DRAG)
+		_hit_ball(i)
+	if knocked == 0:
+		return
+	for a in range(_order.size() - 1):
+		var i := _order[a]
 		if not active[i]:
 			continue
-		for j in range(i + 1, 10):
+		for b in range(a + 1, _order.size()):
+			var j := _order[b]
 			if active[j]:
 				_hit_pair(i, j)
 
@@ -201,4 +231,3 @@ func advance(delta: float) -> void:
 	while remainder >= STEP:
 		_step()
 		remainder -= STEP
-

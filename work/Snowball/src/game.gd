@@ -11,6 +11,9 @@ const Sound=preload("res://src/sound.gd")
 const Interface=preload("res://src/interface.gd")
 
 const SWING=.55
+# One constant tempo per fresh rack, including the two bonus balls.
+# This keeps a spare at the same tempo without changing the locked aim.
+const SWEEP_RATES := [3.00, 3.30, 2.82, 3.12, 2.74, 3.20, 2.97, 3.34, 2.87, 3.08, 2.78, 3.24]
 const GAME_FILE="user://snowball.cfg"
 var scene:=Lakeshore.new()
 var santa:=Player.new()
@@ -31,6 +34,7 @@ var lefty:=false
 var hook:=0
 var aim:=0.
 var sweep:=1.
+var sweep_speed: float = SWEEP_RATES[0]
 var age:=0.
 var clock:=0.
 var next_taunt:=0.
@@ -178,6 +182,9 @@ func _new_shot(full:bool)->void:
 	aim=-Rink.MAX_AIM*sweep
 	frame=card.cursor
 	ball_number=card.roll_number()
+	if full:
+		var slot := frame if frame < 9 else 9 + ball_number - 1
+		sweep_speed = SWEEP_RATES[slot]
 	rink.rack(full)
 	rink.set_hand(lefty)
 	santa.set_hand(lefty)
@@ -332,7 +339,7 @@ func _process(dt:float)->void:
 	if phase=="aim":
 		focus_timer=maxf(0.,focus_timer-delta)
 		# Reflect the overshoot, so the meter keeps the same period at any FPS.
-		aim+=delta*sweep*3.09
+		aim+=delta*sweep*sweep_speed
 		if absf(aim)>=Rink.MAX_AIM:
 			aim=signf(aim)*(2.*Rink.MAX_AIM-absf(aim))
 			sweep*=-1

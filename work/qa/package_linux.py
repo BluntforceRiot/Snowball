@@ -43,7 +43,7 @@ files=sorted(f for f in data.rglob('*') if f.is_file())
 (meta/'md5sums').write_text(''.join(hashlib.md5(f.read_bytes()).hexdigest()+'  '+str(f.relative_to(stage))+'\n' for f in files))
 size=sum((f.stat().st_size+1023)//1024 for f in files)
 (meta/'control').write_text(f"""Package: snowball-bowling
-Version: 1.0.0
+Version: 1.1.0
 Section: games
 Priority: optional
 Architecture: amd64
@@ -56,7 +56,7 @@ Description: Snowball holiday bowling in the Keweenaw
  Includes Standard and Hard modes, original dialogue, music,
  animated wildlife, and keyboard, mouse and touch controls.
 """)
-sp.run(['dpkg-deb','--root-owner-group','-Zxz','-z5','--threads-max=3','--build',stage,'outputs/snowball-bowling_1.0.0_amd64.deb'],check=True)
+sp.run(['dpkg-deb','--root-owner-group','-Zxz','-z5','--threads-max=3','--build',stage,'outputs/snowball-bowling_1.1.0_amd64.deb'],check=True)
 if '--menu' in sys.argv:
     share=Path.home()/'.local/share'
     local=share/'snowball-bowling'

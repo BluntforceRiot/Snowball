@@ -49,14 +49,19 @@ func build(parent: Node3D) -> void:
 
 
 func line(sim:RefCounted,aim:float,hook:int,t:float)->void:
+	# Carry the dots to the nearest remaining row on spare attempts.
+	var lead: int = sim.active.find(true)
+	var tip_fraction := .923
+	if lead > 0:
+		tip_fraction += (Rink.HEAD - sim.spots[lead].y) / (Rink.START.y - Rink.HEAD)
 	for i in range(beads.size()):
-		var f:=.065+.85*(i+fmod(t*2.8,1.))/beads.size()
+		var f:=.065+(tip_fraction-.073)*(i+fmod(t*2.8,1.))/beads.size()
 		var point:Vector2=sim.path(aim,hook,f)
 		beads[i].position=Vector3(point.x,.014,point.y)
 		beads[i].visible=absf(point.x)<Rink.EDGE
 		beads[i].scale=Vector3.ONE*(.74+.7*f)
-	var tip:Vector2=sim.path(aim,hook,.923)
-	var direction:Vector2=tip-sim.path(aim,hook,.9)
+	var tip:Vector2=sim.path(aim,hook,tip_fraction)
+	var direction:Vector2=tip-sim.path(aim,hook,tip_fraction-.023)
 	target.rotation.y=atan2(-direction.x,-direction.y)
 	target.position=Vector3(tip.x,.024,tip.y)
 	target.visible=absf(tip.x)<Rink.EDGE

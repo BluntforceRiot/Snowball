@@ -1,4 +1,4 @@
-Snowball 1.0.0
+Snowball 1.1.0
 Original holiday bowling game set on Lake Superior.
 
 The engine is Godot 4.8. See LICENSE.txt (MIT) and COPYRIGHT.txt for engine

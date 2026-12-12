@@ -1,11 +1,11 @@
-# Snowball
+# Snowball 1.1
 
 Santa has one ball, ten loud snowmen and a frozen lane on Lake Superior. Wait for the gold marker to sweep across the meter. Press **Space** or tap **Roll** as it crosses your target. The release locks immediately. The swing and the roll follow.
 
 ## Start playing
 
 - **Browser or iPad** — [Open Snowball](https://bluntforceriot.github.io/Snowball/) and tap Play to start the sound. Use landscape orientation.
-- **Debian x86-64** — Open `snowball-bowling_1.0.0_amd64.deb` with the package installer and launch Snowball from Games.
+- **Debian x86-64** — Open `snowball-bowling_1.1.0_amd64.deb` with the package installer and launch Snowball from Games.
 - **Portable Linux x86-64** — Make `Snowball.x86_64` executable in Properties, then run it.
 - **Windows x64** — Launch `Snowball.exe`. This standalone build is unsigned. If Vulkan won’t start, try `.\Snowball.exe --rendering-method gl_compatibility --rendering-driver opengl3` in PowerShell from the download folder.
 
@@ -26,7 +26,9 @@ Your first game after launch opens with a ride into the lodge. Press Space or ta
 | Fullscreen on desktop | F11 or Alt + Enter | Tap the corners icon on the title screen |
 | Show the frame rate | F3 | Settings → Graphics → FPS counter |
 
-**Standard** shows a dotted path. The pointer’s location doesn’t aim the ball. The moment you release does. A hook bends late, so release on the other side of your target to leave room for the curve.
+**Standard** shows a dotted path. Wait for the marker to cross the center for a straight strike. A hook bends late, so start on the other side of your target. The release locks the instant you press or tap. The game adds no random error in Standard.
+
+**On each fresh rack**, the meter moves at a slightly different speed. Watch it travel before you roll. A weak clip can leave a snowman standing. On the spare attempt, the speed stays the same and the guide reaches the nearest remaining row. Tap the pin map or press **C** for a closer look.
 
 **Hard** uses the same swinging meter. The path is hidden. A bell-shaped random offset usually makes a small adjustment, occasionally causing a wild release or an early hook into the gutter.
 
@@ -55,7 +57,17 @@ The interface stays at display resolution. The 3D models, animation, lights and 
 
 For self-hosting, unpack `Snowball-iPad-GitHub-Pages.zip` on an HTTPS server, preserving all files in the same directory. The browser needs to load the page from a web server. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) covers publishing a branch or folder.
 
-## Performance notes for this build
+## Updating from 1.0
+
+On desktop, replace the portable file or install the new Debian package. Quit and reopen Snowball. In a browser or on iPad, open the game while online and let it finish loading. Reopen it once so the new offline copy takes over. Check **Settings → Credits** for version **1.1.0**. Existing scores and settings use the same save location.
+
+## Balance checks
+
+For straight shots, 19 of the 101 positions sampled around the center of the meter produced a strike, down from 77 in version 1.0. The test used equal steps across the central fifth of the meter. The marker is still fully under the player’s control through timing. Left and right hands produced mirrored results for all three shot types.
+
+The test program also estimates how often a player aiming straight down the middle might score 300. With independent, normally distributed timing errors and a standard deviation of 50 milliseconds, it estimates about 45% strikes and one perfect game in 16,000. With 35 milliseconds of error it estimates one in 550. These are model estimates. The game never adjusts the odds during a streak.
+
+## Performance measurements from version 1.0
 
 Snowball starts in **Smooth** with a 120 FPS ceiling. A lower refresh rate, a slower device or battery saving can further limit the frame rate. For an iPad, start in Smooth with a 60 FPS limit. Switch to Fast if sustained play gets warm or stutters.
 
@@ -71,7 +83,7 @@ Fast reduced the average number of drawing commands during the roll from 1,647 t
 
 On Linux, with VSync disabled for measurement, the 1920 × 1080 test started at 48 FPS while aiming with the earlier full-resolution settings. The final Smooth test rendered the 3D scene at 1440 × 810 and averaged 141 FPS while aiming before applying the normal 120 FPS limit. The optimized build draws small snowflakes in batches, combines static parts of the models and preloads sound effects and speech. The 60 FPS video is a fixed-step recording of gameplay with timed inputs, captured in Native mode. It is independent of the live laptop measurements.
 
-### Build checks
+## Build checks for 1.1
 
 - The scoring tests returned 300 for a perfect game, 150 for a game of five-pin spares, and 167 for a mixed game. Ten-frame simulations also completed in both modes.
 - In 100,000 simulated Hard right hooks, 651 had wild releases and 609 gripped early. Standard applies no random release error.

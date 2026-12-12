@@ -321,7 +321,7 @@ func _sheet(page:String)->void:
 	if page=="help":
 		var steps=[
 			["Space  /  Click","Time the sweep and roll"],
-			["Marker","Wait for it to reach your target"],
+			["Marker","Speed changes with each fresh rack"],
 			["Release","Press once to lock the shot and roll"],
 			["H","Switch throwing hand"],
 			["Q    W    E","Left hook, straight, right hook"],
@@ -330,7 +330,7 @@ func _sheet(page:String)->void:
 		if OS.has_feature("web"):
 			steps=[
 				["Roll","Tap Roll to time the moving marker"],
-				["Marker","It moves from side to side on its own"],
+				["Marker","Speed changes with each fresh rack"],
 				["Lane","Tap anywhere on the ice to roll"],
 				["Hand","Switch Santa’s throwing hand"],
 				["Hook","Choose a curve or a straight shot"],
@@ -376,7 +376,7 @@ func _sheet(page:String)->void:
 				["Soundtrack","Original score and sound effects"]][i]
 			label(info[0],Vector2(c.x,y-166+i*76),18,MINT,heavy)
 			label(info[1],Vector2(c.x,y-139+i*76),22,SNOW)
-		label("Licenses are included with the game.",c+Vector2(0,205),18,ICE)
+		label("Snowball %s  ·  Licenses included" % ProjectSettings.get_setting("application/config/version"),c+Vector2(0,205),18,ICE)
 	elif page=="pause":
 		pill("back",Rect2(x,y-156,494,70),"Resume",true,30)
 		pill("settings",Rect2(x,y-57,494,61),"Settings")

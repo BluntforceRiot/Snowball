@@ -77,6 +77,7 @@ func run():
 			expect(game.effects.guide.visible==(mode=="standard"),"guide")
 			expect(game.rink.active.count(true)==game.card.rack,"same number standing as scorecard")
 			if mode=="standard":
+				expect(game.sweep_speed==game.SWEEP_RATES[shots],"fresh rack tempo")
 				for tick in range(210):
 					if absf(game.aim)<.014:
 						break
@@ -100,6 +101,36 @@ func run():
 		if mode=="standard":
 			expect(game.card.total()==300,"perfect game")
 		game.action("menu")
+	# A real 60 Hz first throw and spare, using only the automatic meter.
+	game.action("standard")
+	game.action("play")
+	if game.lefty:
+		game.action("hand")
+	game.action("straight")
+	var front_tip: float = game.effects.target.position.z
+	var initial_speed: float = game.sweep_speed
+	for ticks in [42, 41]:
+		for tick in range(ticks):
+			game._process(1.0 / 60.0)
+		var locked: float = game.aim
+		game.action("roll")
+		var released := false
+		for step in range(150):
+			game._process(.05)
+			if game.phase=="rolling" and not released:
+				released = true
+				expect(is_equal_approx(game.rink.target,locked),"standard locked release")
+			if game.phase=="aim":
+				break
+		expect(released and game.phase=="aim","back to aiming")
+		if ticks==42:
+			expect(game.card.rack==1 and game.ball_number==2,"one pin left")
+			expect(game.sweep_speed==initial_speed,"keep tempo on spare")
+			expect(game.effects.target.position.z<front_tip-2.0,"guide reaches last row")
+		else:
+			expect(game.card.frames[0]==[9,1] and game.spares==1,"spare converted")
+			expect(game.card.rack==10 and game.sweep_speed!=initial_speed,"fresh rack changes tempo")
+			expect(is_equal_approx(game.effects.target.position.z,front_tip),"guide back at head pin")
 	print("FAILURES = ",failures)
 	game.audio.hush()
 	game.audio.music.stop()

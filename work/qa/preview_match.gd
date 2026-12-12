@@ -35,18 +35,19 @@ func run():
 	await frames(75)
 	game.action("camera")
 	await frames(146)
-	while absf(game.aim)>.026:
+	# Leave a back-row pin, cover it, then throw straight and hook strikes.
+	while absf(game.aim + .36) > .026:
 		await process_frame
 	await through_roll()
-	await frames(21)
-	while absf(game.aim)>.026:
+	while absf(game.aim + .42) > .026:
 		await process_frame
 	await through_roll()
-	await frames(22)
+	while absf(game.aim) > .028:
+		await process_frame
+	await through_roll()
 	game.action("hand")
-	await frames(27)
 	game.action("right")
-	while game.aim<1.84:
+	while absf(game.aim + .83) > .025:
 		await process_frame
 	await through_roll()
 	await frames(18)
