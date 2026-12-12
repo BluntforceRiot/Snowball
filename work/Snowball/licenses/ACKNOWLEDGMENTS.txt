@@ -1,0 +1,22 @@
+Snowball 1.0.0
+Original holiday bowling game set on Lake Superior.
+
+The engine is Godot 4.8. See LICENSE.txt (MIT) and COPYRIGHT.txt for engine
+and third-party notices. DM Sans and Lobster are bundled under the SIL Open
+Font License. Their license texts are in assets/type.
+
+The character voices are original lines synthesized locally with Piper
+(en_US-libritts_r-medium). Performances are cut, resampled, pitch-shifted
+and mixed for the game. The voice model uses LibriTTS-R by Yuma Koizumi,
+Heiga Zen, Shigeki Karita, Yifan Ding, Kohei Yatabe, Nobuyuki Morioka,
+Michiel Bacchiani, Yu Zhang, Wei Han and Ankur Bapna (2023), the restored
+multispeaker text-to-speech corpus (OpenSLR 141), licensed under CC BY 4.0.
+https://www.openslr.org/141/
+https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/libritts_r/medium
+
+Artwork includes generated scenery, title art and a fabric atlas. Meshes and
+animation are built by the game. Snowmobile reference image provided by the
+player and mapped to the model. Arctic Cat and Riot belong to their respective
+owners. This independent game is unaffiliated with the manufacturer.
+No original commercial game files are required.

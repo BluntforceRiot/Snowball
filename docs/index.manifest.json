@@ -1,0 +1,28 @@
+{
+  "background_color": "#071227",
+  "display": "standalone",
+  "icons": [
+    {
+      "sizes": "144x144",
+      "src": "index.144x144.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "180x180",
+      "src": "index.180x180.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "512x512",
+      "src": "index.512x512.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "Snowball",
+  "orientation": "landscape",
+  "start_url": "./index.html",
+  "short_name": "Snowball",
+  "scope": "./",
+  "theme_color": "#071834",
+  "id": "./"
+}
