@@ -5,7 +5,7 @@ Santa has one ball, ten loud snowmen and a frozen lane on Lake Superior. Wait fo
 ## Start playing
 
 - **Browser or iPad** — [Open Snowball](https://bluntforceriot.github.io/Snowball/) and tap Play to start the sound. Use landscape orientation.
-- **Debian x86-64** — Open `snowball-bowling_1.1.0_amd64.deb` with the package installer and launch Snowball from Games.
+- **Debian x86-64** — Open `snowball-bowling_1.1.0-1_amd64.deb` with the package installer and launch Snowball from Games.
 - **Portable Linux x86-64** — Make `Snowball.x86_64` executable in Properties, then run it.
 - **Windows x64** — Download the [game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Windows.zip). Choose **Extract All**, keep both programs together, then open `Snowball Launcher.exe`. Choose **Full screen** if desired. If the game won’t start, select **Compatibility mode** to use OpenGL. You can also run the [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.exe) directly. Both Windows programs are unsigned.
 

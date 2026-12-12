@@ -1,0 +1,7 @@
+snowball-bowling (1.1.0-1) unstable; urgency=medium
+
+  * Use standard directory and data file permissions in the desktop package.
+  * Set public maintainer metadata and add a manual page.
+  * Keep the original 1.1.0 game executable and settings unchanged.
+
+ -- BluntforceRiot <129480605+BluntforceRiot@users.noreply.github.com>  Fri, 11 Dec 2026 23:30:00 -0500

@@ -15,7 +15,7 @@ Snowball is a free, independent holiday bowling game inspired by the old *Elf Bo
 | Platform | Download and play |
 | --- | --- |
 | Windows x64 | **[Game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Windows.zip)** · Choose **Extract All**, then open `Snowball Launcher.exe`. The [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.exe) also runs by itself. |
-| Debian x86-64 | **[Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/snowball-bowling_1.1.0_amd64.deb)** · Install and open Snowball from Games. |
+| Debian x86-64 | **[Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/snowball-bowling_1.1.0-1_amd64.deb)** · Install and open Snowball from Games. |
 | Linux x86-64 | **[Portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball.x86_64)** · Mark the file executable and open it. |
 | iPad and browsers | **[Open the game](https://bluntforceriot.github.io/Snowball/)** · Turn sideways and tap Play. In Safari, use **Share → Add to Home Screen** for an icon. |
 
