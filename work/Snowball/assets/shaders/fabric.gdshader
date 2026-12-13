@@ -9,6 +9,7 @@ uniform float weave=92.;
 uniform float sheen=.72;
 uniform sampler2D atlas : source_color, filter_linear_mipmap;
 uniform int swatch;
+uniform int pattern = 0;
 
 float hash21(vec2 p) {
 	vec3 h=fract(vec3(p.xyx)*.1031);
@@ -30,6 +31,17 @@ void fragment() {
 		float diamond=unit.x+1.52*unit.y;
 		embroidery=max(1.-smoothstep(.036,.048,abs(diamond-.279)),1.-smoothstep(.015,.028,abs(unit.y-.274)));
 		embroidery=max(embroidery,1.-smoothstep(.074,.09,diamond));
+		if(pattern>0){
+			// Embroidered snow crystals, firs, aurora waves, and gold stars.
+			float crossbar=min(unit.x,abs(unit.x*.5-unit.y*.866));
+			if(pattern==1){embroidery=max(embroidery*.52,1.-smoothstep(.02,.047,crossbar));}
+			if(pattern==2){
+				float tree=.13+.1*floor(UV.y*3.)-fract(UV.y*3.)*.12;
+				embroidery=1.-smoothstep(tree-.02,tree+.02,unit.x);
+			}
+			if(pattern==3){embroidery=1.-smoothstep(.038,.072,abs(unit.y-.11-.19*unit.x*2.));}
+			if(pattern>=4){embroidery=max(embroidery,1.-smoothstep(.014,.028,unit.x*unit.y));}
+		}
 	}
 	vec2 offset=vec2(float(swatch % 2),float(swatch/2))*.5;
 	vec2 size=swatch==1?vec2(4.,.7):vec2(2.,.86);

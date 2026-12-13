@@ -63,7 +63,7 @@ Homepage: https://bluntforceriot.github.io/Snowball/downloads/
 Depends: libc6 (>= 2.31), libstdc++6, libgl1, libvulkan1, libx11-6, libxcursor1, libxi6, libxinerama1, libxrandr2, libasound2t64 | libasound2, libpulse0
 Recommends: mesa-vulkan-drivers | vulkan-icd
 Description: Snowball holiday bowling in the Keweenaw
- Bowl for ten snowmen as Santa in a snowy, lantern-lit rink.
+ Bowl as Santa, Mrs. Claus or Rudolph under the northern lights.
  Includes Normal and Hard modes, original dialogue, music,
  animated wildlife, and keyboard, mouse and touch controls.
 """)

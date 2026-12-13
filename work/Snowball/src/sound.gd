@@ -6,7 +6,17 @@ var effects:Array[AudioStreamPlayer]=[]
 var lines:Dictionary
 var pools:Dictionary={}
 var clip_cache:Dictionary={}
-var last_line:Dictionary={}
+var recent:Dictionary={}
+var previous_gear:=""
+var bowler:=0
+const CAST=["santa","mrs","rudolph"]
+# These older recordings address Santa, his beard or his list, or refer to
+# the original bowler as "he". Keep them out of the shared pool for guests.
+const SANTA_ONLY={
+	"idle":[0,2,3,4,5,8,9,10,14,15], "miss":[2,4,16,17,22],
+	"few":[2,4], "many":[4], "one":[0,10], "spare":[6,10],
+	"double":[0,1,4,6,8], "final":[0,1], "gutter":[0,1], "medal":[1,2], "star":[3],
+}
 var caption:=""
 var caption_left:=0.
 var speaker:=-1
@@ -90,20 +100,76 @@ func play(item: String, db: float=-5., pitch: float=1.) -> void:
 	effect.play()
 
 
+func select_bowler(id:int)->void:
+	if bowler!=id:
+		bowler=id
+		pools.clear()
+
+
+func reaction(event:String,opening:bool=false)->String:
+	var prefix:String=CAST[bowler]+"_"
+	if event=="idle" and (opening or randf()<.39):
+		return prefix+"idle"
+	if event in ["miss","gutter"] and randf()<.53:
+		return prefix+"miss"
+	if event in ["strike","double"] and randf()<.4:
+		return prefix+"strike"
+	return event
+
+
+func allowed(category:String)->Array:
+	var order:=range(lines[category].size())
+	if family:
+		for index in RESTRICTED.get(category,[]):
+			order.erase(index)
+	if bowler!=0:
+		for index in SANTA_ONLY.get(category,[]):
+			order.erase(index)
+	return order
+
+
+func banter(ball:int,suit:int,star:int,opening:bool)->String:
+	if not opening and randf()>.38:
+		return "idle"
+	var options:Array[String]=[]
+	if ball==4:
+		options.append("ice")
+	elif ball>0:
+		options.append("medal")
+	if suit>0:
+		options.append("suit")
+	if star>0:
+		options.append("star")
+	if options.is_empty():
+		return "idle"
+	if options.size()>1:
+		options.erase(previous_gear)
+	previous_gear=options.pick_random()
+	return previous_gear
+
+
 func say(category: String, character: int) -> void:
 	if not voices_on and not captions_on:
 		return
 	if not pools.has(category) or pools[category].is_empty():
-		var order:Array=range(lines[category].size())
-		if family:
-			for index in RESTRICTED.get(category,[]):
-				order.erase(index)
+		var order:=allowed(category)
+		# At a shuffle boundary, keep the last few jokes out of the
+		# first half of the new bag. Every eligible line still plays once.
+		var later:Array=[]
+		for previous in recent.get(category,[]):
+			if previous in order:
+				order.erase(previous)
+				later.append(previous)
 		order.shuffle()
-		if order.back()==last_line.get(category,-1):
-			order.reverse()
-		pools[category]=order
+		later.shuffle()
+		pools[category]=later+order
 	var index:int=pools[category].pop_back()
-	last_line[category]=index
+	if not recent.has(category):
+		recent[category]=[]
+	recent[category].append(index)
+	var count:int=allowed(category).size()
+	while recent[category].size()>mini(5,count/2):
+		recent[category].pop_front()
 	speaker=character
 	caption=lines[category][index]
 	voice.stream=clip("voices/"+category+str(index))

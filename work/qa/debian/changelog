@@ -1,3 +1,12 @@
+snowball-bowling (1.3.0-1) unstable; urgency=medium
+
+  * Improve Santa's grip and release for either hand.
+  * Add Mrs. Claus, an unlockable Rudolph and 172 new voice lines.
+  * Add the locker, suit milestones, live podium finishes and keepsake stars.
+  * Retain the existing save location and shared standings.
+
+ -- BluntforceRiot <129480605+BluntforceRiot@users.noreply.github.com>  Sat, 12 Dec 2026 20:47:00 -0500
+
 snowball-bowling (1.2.0-1) unstable; urgency=medium
 
   * Add an optional online leaderboard with Normal and Hard standings.

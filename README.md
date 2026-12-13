@@ -14,14 +14,24 @@ Snowball is a free, independent holiday bowling game inspired by the old *Elf Bo
 
 | Platform | Download and play |
 | --- | --- |
-| Windows x64 | **[Game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/Snowball-Windows.zip)** · Choose **Extract All**, then open `Snowball Launcher.exe`. The [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/Snowball.exe) also runs by itself. |
-| Debian x86-64 | **[Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/snowball-bowling_1.2.0-1_amd64.deb)** · Install and open Snowball from Games. |
-| Linux x86-64 | **[Portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/Snowball.x86_64)** · Mark the file executable and open it. |
+| Windows x64 | **[Game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball-Windows.zip)** · Choose **Extract All**, then open `Snowball Launcher.exe`. The [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball.exe) also runs by itself. |
+| Debian x86-64 | **[Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/snowball-bowling_1.3.0-1_amd64.deb)** · Install and open Snowball from Games. |
+| Linux x86-64 | **[Portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball.x86_64)** · Mark the file executable and open it. |
 | iPad and browsers | **[Open the game](https://bluntforceriot.github.io/Snowball/)** · Turn sideways and tap Play. In Safari, use **Share → Add to Home Screen** for an icon. |
 
 The Windows downloads are unsigned. Choose **Compatibility mode** in the launcher if the normal graphics mode won’t open. We tested the Windows build under Wine and touch and offline play in Linux WebKit. Physical Windows PCs and iPads remain untested.
 
-The web game starts with **Family voices** enabled. On desktop, turn it on in Settings for milder jokes and captions. [All release files and checksums](https://github.com/BluntforceRiot/Snowball/releases/tag/v1.2.0) · [Cover art and screenshots](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Press-Kit.zip)
+The web game starts with **Family voices** enabled. On desktop, turn it on in Settings for milder jokes and captions. [All release files and checksums](https://github.com/BluntforceRiot/Snowball/releases/tag/v1.3.0) · [Cover art and screenshots](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Press-Kit.zip)
+
+## The bowler’s locker
+
+Choose **Locker** to bowl as Santa or Mrs. Claus. Score **251 or higher** on Normal or Hard to bring Rudolph and his glowing antlers to the lake. Existing personal bests count. The snowmen have 172 new lines, including 48 just for the three bowlers. Look closely at the bowling hand, too. The finger holes appear as the ball rolls out of the glove.
+
+Unlock Glacier at 100, Evergreen at 150, Aurora at 200, Midnight at 250 and Polar Crown at 300. The suits work on all three bowlers.
+
+Gold, silver and bronze balls follow the current top three on each difficulty. Hold two spots in the overall top three with one nickname to earn diamond ice. When a player passes you, a keepsake star on your back remembers your best former finish. Keep playing from the same save to keep your stars.
+
+[Watch Rudolph bowl a strike with the ice ball](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball-Locker.mp4) · [How rewards work](Snowball-Guide.md#the-locker)
 
 ## World leaderboard
 
@@ -77,6 +87,8 @@ The desktop builds embed the game pack. On Debian, copy `work/export/native/Snow
 ## Verification
 
 ```sh
+SNOWBALL_TEST_DIR="$PWD/work/qa" godot --headless --path work/Snowball --script ../qa/banter.gd
+SNOWBALL_TEST_DIR="$PWD/work/qa" godot --headless --path work/Snowball --script ../qa/bowlers.gd
 SNOWBALL_TEST_DIR="$PWD/work/qa" godot --headless --path work/Snowball --script ../qa/physics.gd
 SNOWBALL_TEST_DIR="$PWD/work/qa" godot --headless --path work/Snowball --script ../qa/full.gd
 SNOWBALL_TEST_DIR="$PWD/work/qa" godot --headless --path work/Snowball --script ../qa/balance.gd

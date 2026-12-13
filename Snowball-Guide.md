@@ -1,13 +1,13 @@
-# Snowball 1.2
+# Snowball 1.3
 
 Santa has one ball, ten loud snowmen and a frozen lane on Lake Superior. Wait for the gold marker to sweep across the meter. Press **Space** or tap **Roll** as it crosses your target. The release locks immediately. The swing and the roll follow.
 
 ## Start playing
 
 - **Browser or iPad** — [Open Snowball](https://bluntforceriot.github.io/Snowball/) and tap Play to start the sound. Use landscape orientation.
-- **Debian x86-64** — Open `snowball-bowling_1.2.0-1_amd64.deb` with the package installer and launch Snowball from Games.
+- **Debian x86-64** — Open `snowball-bowling_1.3.0-1_amd64.deb` with the package installer and launch Snowball from Games.
 - **Portable Linux x86-64** — Make `Snowball.x86_64` executable in Properties, then run it.
-- **Windows x64** — Download the [game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/Snowball-Windows.zip). Choose **Extract All**, keep both programs together, then open `Snowball Launcher.exe`. Choose **Full screen** if desired. If the game won’t start, select **Compatibility mode** to use OpenGL. You can also run the [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.2.0/Snowball.exe) directly. Both Windows programs are unsigned.
+- **Windows x64** — Download the [game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball-Windows.zip). Choose **Extract All**, keep both programs together, then open `Snowball Launcher.exe`. Choose **Full screen** if desired. If the game won’t start, select **Compatibility mode** to use OpenGL. You can also run the [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball.exe) directly. Both Windows programs are unsigned.
 
 [Find all downloads and checksums on GitHub](https://github.com/BluntforceRiot/Snowball/releases/latest).
 
@@ -28,6 +28,37 @@ Use the same nickname on the same device and in the same browser or app to updat
 To take down a score, open **Leaderboard → Your scores → Remove** on the device you used to post it and confirm. This keeps your private personal best. Remove any unwanted scores before clearing browser data or deleting your save. The device stores the random key used to update or remove each entry. Anyone using the same save can manage those entries.
 
 When you post, the service receives your name, score, mode, rolls and the editing key. It recalculates your total and stores the public result, an entry number and a digest of the key. The board is for friendly competition. It cannot prove how a game was played.
+
+## The locker
+
+Pick **Normal** or **Hard** on the title screen, then open **Locker**. Tap **Santa**, **Mrs. Claus** or **Rudolph** above the preview. Try a suit, tap a ball and use **Turn around** to see your coat. **Equip & return** saves your choices. You can preview locked items. **Back** leaves your outfit as it was.
+
+On a keyboard, use **1**, **2** or **3** for the bowler, the arrow keys for the suit, **Space** to turn and **Enter** to equip.
+
+### Personal bests
+
+Your highest score on this save counts across both difficulties, including games from before this update. No need to post a score to unlock anything in this table. Everyone using this save can wear the suits and choose any unlocked bowler.
+
+| Score | Reward |
+| --- | --- |
+| From the start | Santa, Mrs. Claus, the Classic suit and the Jade ball |
+| 100 | Glacier suit |
+| 150 | Evergreen suit |
+| 200 | Aurora suit |
+| 250 | Midnight suit |
+| **251** | **Rudolph**, with a glowing red nose and aurora antlers |
+| 300 | Polar Crown suit |
+
+### Medal balls and keepsake stars
+
+- **Gold, silver and bronze** go to the players currently ranked first, second and third on the selected difficulty. Ties share a medal.
+- **Diamond ice** sparkles for a nickname holding two places in the top three on **All scores**. The selected entry must be one of them. Choose a qualifying medal instead if you like.
+- **A star on your coat** remembers the highest medal or ice ball this save saw you hold and then give up. You keep it if you return to the podium. Switch characters, suits, balls or throwing hands without losing your star.
+- **Shared device** — If several names have posted on this difficulty, tap the name in the locker to switch. Use the same nickname for both modes on this device to share a star between them.
+
+Use the same device and the same browser or app that posted the score. After a post, the locker can check public rankings when you play or look at scores. These checks send no nickname or editing key. Use the rank button in the locker to refresh. A failed check doesn’t count as losing a medal. A fresh offline launch can show your saved star, but needs a connection to confirm a podium ball.
+
+The board saves best scores, so the locker can miss a short reign between checks. Removing a post also removes its local medal history. Keep your save and browser data to preserve your record, editing keys and rewards.
 
 ## Controls
 
@@ -75,7 +106,7 @@ For self-hosting, unpack `Snowball-iPad-GitHub-Pages.zip` on an HTTPS server, pr
 
 ## Updating from an earlier version
 
-On desktop, replace the portable file or install the new Debian package. Quit and reopen Snowball. In a browser or on iPad, open the game while online and let it finish loading. Reopen it once so the new offline copy takes over. Check **Settings → Credits** for version **1.2.0**. Existing scores and settings use the same save location.
+On desktop, replace the portable file or install the new Debian package. Quit and reopen Snowball. In a browser or on iPad, open the game while online and let it finish loading. Reopen it once so the new offline copy takes over. Check **Settings → Credits** for version **1.3.0**. Existing scores and settings use the same save location.
 
 ## Balance checks
 

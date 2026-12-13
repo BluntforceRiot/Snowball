@@ -72,7 +72,10 @@ func _list(h,b,c:Vector2) -> void:
 		var active: bool = not mine and b.highlight==int(row.id)
 		h.panel(Rect2(c.x-397,y-24,794,48),Color("174956") if active else (Color("18365a") if i%2==0 else h.INK),10,h.MINT if active else Color.TRANSPARENT,2)
 		if not mine:
-			h.label("#%d"%int(row.rank),Vector2(c.x+cols[0],y),24,h.GOLD if row.rank<=3 else h.ICE,h.heavy)
+			var tint:Color=Color(b.game.locker.COLORS[int(row.rank)]) if 1<=row.rank and row.rank<=3 else h.ICE
+			if row.rank<=3:
+				h.sparkle(Vector2(c.x+cols[0]-28,y),9.,tint)
+			h.label("#%d"%int(row.rank),Vector2(c.x+cols[0],y),24,tint,h.heavy)
 		var field := 0 if mine else 1
 		var weight: int = 24
 		while weight>15 and h.heavy.get_string_size(row.name,HORIZONTAL_ALIGNMENT_LEFT,-1,weight).x>(241 if mine else 288):

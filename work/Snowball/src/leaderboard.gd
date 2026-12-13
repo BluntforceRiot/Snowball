@@ -1,5 +1,5 @@
 extends Node
-## No request at startup, during a game, or on the results screen.
+## Sharing and removal always require explicit confirmation.
 ## The player explicitly asks to browse, publish, or remove a score.
 const URL := "https://snowball-scoreboard.landslidedefeater.chatgpt.site/api/scores"
 const SHEET = preload("res://src/standings_view.gd")
@@ -229,6 +229,7 @@ func _completed(result: int, status: int, _headers: PackedStringArray, body: Pac
 	if pending == "remove" and obj.get("removed") == true:
 		records.erase(str(deleting.name).to_lower()+"_"+str(deleting.mode))
 		pending = ""
+		game.locker.forget(int(deleting.id))
 		deleting = {}
 		_remember()
 		_mine(page)
@@ -246,6 +247,8 @@ func _completed(result: int, status: int, _headers: PackedStringArray, body: Pac
 	pages = maxi(1,int(obj.get("pages",1)))
 	count = int(obj.get("count",0))
 	message = ""
+	if pending=="list" and page==0 and game.locker.pending=="" and mode in ["all",game.locker.mode()]:
+		game.locker.refresh()
 	if pending == "post":
 		var saved = obj.get("saved")
 		if typeof(saved) != TYPE_DICTIONARY or not saved.has_all(["id","score","name"]):
@@ -261,6 +264,9 @@ func _completed(result: int, status: int, _headers: PackedStringArray, body: Pac
 		message = "Score posted!" if obj.get("improved",false) else "Your higher or equal score stays on the board."
 		for row in rows:
 			if int(row.id) == highlight:
+				var prize:=str(game.locker.post(records[slot],int(row.rank)))
 				message += "    %s rank   #%d" % [mode.capitalize(), int(row.rank)]
+				if prize!="":
+					message="%s rank   #%d    •    %s in your locker!"%[mode.capitalize(),int(row.rank),prize]
 	pending = ""
 	game.hud.refresh()

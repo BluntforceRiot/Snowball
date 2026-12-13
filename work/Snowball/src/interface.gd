@@ -146,6 +146,10 @@ func _draw()->void:
 	bounds=size
 	buttons.clear()
 	var screen:String=game.screen
+	if screen=="locker":
+		_snow()
+		game.locker.view.draw(self,game.locker)
+		return
 	if screen=="title" or (screen in ["help","settings","credits","video","scores"] and game.return_to=="title"):
 		_title(screen=="title")
 	else:
@@ -204,7 +208,10 @@ func _title(controls:bool)->void:
 	pill("play",Rect2(x,y+78,392,77),"Play",true,36)
 	pill("help",Rect2(x,y+179,189,55),"How to play",false,21)
 	pill("settings",Rect2(x+203,y+179,189,55),"Settings",false,21)
-	pill("leaderboard",Rect2(x,y+251,392,56),"Leaderboard",false,23)
+	pill("leaderboard",Rect2(x,y+251,217,56),"Leaderboard",false,22)
+	pill("locker",Rect2(x+229,y+251,163,56),"Locker",false,23)
+	var star:int=game.locker.star()
+	sparkle(Vector2(x+252,y+279),10.,Color(game.locker.COLORS[star]) if star>0 else GOLD)
 	if game.best()>0:
 		label("Personal best   %d"%game.best(),Vector2(c.x,y+344),23,GOLD,heavy,6)
 	if OS.has_feature("web"):
@@ -335,7 +342,7 @@ func _sheet(page:String)->void:
 				["Roll","Tap Roll to time the moving marker"],
 				["Marker","Speed changes with each fresh rack"],
 				["Lane","Tap anywhere on the ice to roll"],
-				["Hand","Switch Santa’s throwing hand"],
+				["Hand","Switch your throwing hand"],
 				["Hook","Choose a curve or a straight shot"],
 				["Pin map","Tap for a close-up of the snowmen"],
 				["Pause","Change sound, captions or family mode"]]
@@ -393,6 +400,9 @@ func _sheet(page:String)->void:
 		label(str(final_score),c-Vector2(0,139),94,GOLD,heavy)
 		label("STRIKES    %d        SPARES    %d"%[game.strikes,game.spares],c-Vector2(0,52),21,SNOW,heavy)
 		label(mode+" best    "+str(game.best()),c+Vector2(0,-7),23,MINT)
+		if not game.locker.unlocked.is_empty():
+			panel(Rect2(c.x-311,c.y+350,622,58),PANEL,18,GOLD,2)
+			label("Unlocked "+game.locker.unlocked+"!   •   Menu → Locker",c+Vector2(0,379),21,GOLD,heavy)
 		if not game.board.posted and not game.board.skipped:
 			label("Submit your score to see where you rank?",c+Vector2(0,58),24,SNOW,heavy)
 			pill("submit",Rect2(x-10,y+99,277,65),"Yes, enter name",true,24)

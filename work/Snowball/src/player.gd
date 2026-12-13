@@ -1,5 +1,5 @@
 extends Node3D
-## Santa and his marbled bowling ball. Pivot groups form a simple articulated rig.
+## The bowlers and their marbled bowling ball. Pivot groups form a simple articulated rig.
 const S = preload("res://src/sculpt.gd")
 const Rink = preload("res://src/rink.gd")
 
@@ -15,6 +15,10 @@ var trim:=S.fabric("781126",.001,true,20.,"ffca58")
 var fancy:=S.fabric("193f39",0.,true,12.,"ebbc63",.51)
 var leather:=S.solid("522729",.47)
 var thread:=S.solid("c17d39")
+const Cast=preload("res://src/cast.gd")
+var characters:Dictionary={}
+var bowler:=0
+var hem:Node3D
 var torso: Node3D
 var head: Node3D
 var arm: Node3D
@@ -26,6 +30,30 @@ var ball: Node3D
 var hand: Node3D
 var pom: Node3D
 var handedness:=1.
+var holes: Node3D
+var resin:=S.shader_surface(preload("res://assets/shaders/resin.gdshader"))
+var enamel:=S.shader_surface(preload("res://assets/shaders/lacquer.gdshader"))
+var red_edge:=S.solid("ad1e25",.283,.233)
+var antique:=S.solid("aa5626",.237,.53)
+var forest:=S.solid("0e4440",.26,.38)
+var gem:=S.lit("47e6c6",.83)
+var trim_dark:=S.solid("481222",.42,.184)
+var crown:Node3D
+var keepsake:Node3D
+var star_id:=-1
+var star_metal:=S.lit("ffbd26",.32)
+var star_inlay:=S.lit("ffebbe",.52)
+var suit_id:=-1
+var ball_id:=-1
+# Wool, cape, band, piping, metal, clasp, light, fur and gloves.
+const PALETTES := [
+	["971125","d71b2c","781126","ffca58","f2ad44","0e4440","47e6c6","fbe3b7","144f45"],
+	["13468e","279eda","102a66","d3ffff","c7e4ff","113262","70efff","ecfaff","1c3060"],
+	["085143","14986c","51132e","ffc77c","ffc05c","5c1d24","ff5543","fff3cf","712337"],
+	["47167c","9536b8","241456","58ffcb","8cedef","104b66","6bffcf","c9e4ff","2e1c57"],
+	["0b1431","20264b","090b25","ffbc42","ffbf4e","402055","fc90ee","7888a9","38215b"],
+	["dfdfec","fff5d3","9c1433","fff2a9","ffb522","760e30","ff474b","fffffb","a4132f"],
+]
 
 
 func build(world: Node3D) -> void:
@@ -37,9 +65,10 @@ func build(world: Node3D) -> void:
 		Vector4(0,.09,.0,.352),Vector4(0,.151,0,.364),Vector4(0,.226,-.012,.383),
 		Vector4(0,.322,-.013,.388),Vector4(0,.445,0,.412),Vector4(0,.503,0,.378),
 		Vector4(0,.551,0,.225),Vector4(0,.59,0,.021)],red,.889,.046,72)
-	S.loft(torso,[Vector4(0,-.258,.01,.38),Vector4(0,-.249,.01,.491),
+	hem=S.group(torso,"Short hem")
+	S.loft(hem,[Vector4(0,-.258,.01,.38),Vector4(0,-.249,.01,.491),
 			Vector4(0,-.216,.013,.503),Vector4(0,-.154,.011,.477),Vector4(0,-.135,.011,.43)],fur,.891,.022,104,7)
-	S.loft(torso,[Vector4(0,-.163,.012,.455),Vector4(0,-.125,.012,.459),
+	S.loft(hem,[Vector4(0,-.163,.012,.455),Vector4(0,-.125,.012,.459),
 			Vector4(0,-.067,.012,.437)],trim,.89,.022,72)
 	# Reinforced belt, double edging and individual brass rivets.
 	S.loft(torso,[Vector4(0,.004,0,.38),Vector4(0,.017,0,.401),
@@ -104,7 +133,16 @@ func build(world: Node3D) -> void:
 		S.sphere(shoulder,Vector3(.052,.081,.052),Vector3(-.016*side,-.529,-.056),mitten)
 		if side == 1:
 			arm = shoulder
-			hand = S.group(arm,"Grip",Vector3(.308,-.53,-.268))
+			hand = S.group(arm,"Grip",Vector3(.319,-.537,-.296))
+			# Four padded glove seams wrap around the ball at the palm.
+			for j in range(4):
+				var y:float=-.53-(j-1)*.041
+				var tip:float=.20-.013*absf(j-1.3)
+				S.loft(arm,[Vector4(.055,y,-.025,.026),Vector4(.087,y,.012,.033),
+					Vector4(.137,y-.009,.042,.03),Vector4(tip,y-.024,.059,.024),
+					Vector4(tip+.019,y-.034,.054,.003)],mitten,.81,.0,12,3)
+			S.loft(arm,[Vector4(.037,-.542,-.024,.051),Vector4(.055,-.491,-.01,.052),
+				Vector4(.114,-.468,.024,.042),Vector4(.162,-.46,.041,.01)],mitten,.84,.0,16)
 		else:
 			balance = shoulder
 	head = S.group(torso,"Head",Vector3(0,.819,-.021))
@@ -143,8 +181,8 @@ func build(world: Node3D) -> void:
 	S.loft(hat,[Vector4(0,-.051,0,.246),Vector4(0,-.045,0,.311),
 		Vector4(0,.026,0,.343),Vector4(0,.094,0,.309),Vector4(0,.107,0,.271)],
 		fur,1.,.036,120,8)
-	S.loft(hat,[Vector4(0,.088,0,.322),Vector4(.004,.115,0,.327),
-			Vector4(.002,.15,0,.3)],trim,1.,.033,72)
+	S.loft(hat,[Vector4(0,.076,0,.345),Vector4(.004,.117,0,.347),
+			Vector4(.002,.161,.01,.324)],trim,1.,.009,72)
 	pom=S.group(hat,"Pom",Vector3(-.391,-.044,.189))
 	S.sphere(pom,Vector3.ONE*.094,Vector3.ZERO,fur,36)
 	for i in range(28):
@@ -153,15 +191,50 @@ func build(world: Node3D) -> void:
 		var radius:=sqrt(1.-v*v)
 		S.sphere(pom,Vector3.ONE*.033,Vector3(cos(a)*radius,v,sin(a)*radius)*.081,fur,10)
 	armour()
+	# A dimensional eight-point star sits on top of the existing coat clasp.
+	keepsake=S.group(torso,"Podium star",Vector3(0,.249,.464))
+	S.cylinder(keepsake,.098,.098,.018,Vector3.ZERO,trim_dark,16).rotation.x=PI/2
+	for i in range(8):
+		var spoke:=S.group(keepsake,"Ray")
+		spoke.rotation.z=i*PI/4.
+		var length:=.154 if i%2==0 else .119
+		S.cylinder(spoke,.062,.001,length,Vector3(0,length*.5,.038),star_metal,4)
+	S.cylinder(keepsake,.048,.023,.029,Vector3(0,0,.089),star_inlay,8).rotation.x=PI/2
+	S.bake(keepsake,[])
+	keepsake.visible=false
+	crown=S.group(hat,"Perfect crown",Vector3(0,.154,.01))
+	for i in range(12):
+		var peak:=S.group(crown,"Peak")
+		peak.rotation.y=i*TAU/12.
+		S.cylinder(peak,.071,.005,.119,Vector3(.0,.057,.318),brass,4)
+		S.sphere(peak,Vector3.ONE*.017,Vector3(0,.116,.318),gem,10)
+	S.ring(crown,.331,.013,Vector3.ZERO,brass)
+	S.bake(crown,[])
+	crown.visible=false
 	ball=S.group(world,"Evergreen marble")
-	var resin:=S.shader_surface(preload("res://assets/shaders/resin.gdshader"))
 	resin.set_shader_parameter("lake",preload("res://assets/superior.png"))
 	S.sphere(ball,Vector3.ONE*Rink.BALL_RADIUS,Vector3.ZERO,resin,64)
+	holes=S.group(ball,"Finger holes")
 	for angle in [Vector2(-.29,.42),Vector2(.18,.36),Vector2(.042,-.04)]:
-		var well:=S.group(ball,"Drill")
+		var well:=S.group(holes,"Drill")
 		well.rotation=Vector3(-angle.y,angle.x,0)
 		S.sphere(well,Vector3(.047,.047,.011),Vector3(0,0,.356),boots)
 		S.ring(well,.044,.004,Vector3(0,0,.359),brass).rotation.x=PI/2
+
+
+func select_bowler(id:int)->void:
+	if id==bowler:
+		return
+	if not characters.has(id) and id!=0:
+		var model:=Cast.new()
+		model.build(self,id)
+		characters[id]=model
+	hem.visible=id!=1
+	head.visible=id==0
+	for key in characters:
+		characters[key].show_character(key==id)
+		characters[key].tiara.visible=suit_id==5
+	bowler=id
 
 
 func set_hand(left: bool) -> void:
@@ -183,14 +256,27 @@ func pose(clock: float, pitch: float, follow: float, aim: float, look_back: floa
 	head.rotation.x=-.03-.039*greet
 	head.rotation.y=-.23+.11*sin(clock*1.7)-1.43*greet+.054*aim
 	head.rotation.z=.085*sin(clock*1.28)+.1*wind
+	if bowler!=0:
+		characters[bowler].animate(self,clock)
 	hat.rotation.z=.116+.04*sway-.19*wind
 	pom.position.y=-.045+.015*sin(clock*3.4)+.065*wind
-	arm.rotation=Vector3(.24+.034*sway-1.18*wind+.196*reaching+1.74*follow,0,.153+.235*wind)
+	arm.rotation=Vector3(.24+.034*sway-1.18*wind+.196*reaching,0,.153+.235*wind)
+	# Match the solver's release point by sliding the last step and bending
+	# the knees. Compute this before the follow-through rotates the arm.
+	if pitch>.69:
+		var target:=Vector3(Rink.START.x*handedness,Rink.BALL_RADIUS,Rink.START.y)
+		var adjust:Vector3=(target-hand.global_position)*smoothstep(.69,1.,pitch)
+		position.x+=adjust.x
+		position.z+=adjust.z
+		torso.position.y+=adjust.y
+	arm.rotation.x+=1.74*follow
 	toe.rotation.x=-.64*reaching
 	balance.rotation=Vector3(.12+.22*wind,0,-.18-.94*reaching-.24*wind)
+	# The drill marks sit under the glove until the thumb clears the ball.
+	holes.visible=false
 	if pitch<1.0:
 		ball.global_position=hand.global_position
-		ball.rotation=Vector3(-.3-.41*wind,.43*wind-.104,-.35)
+		ball.rotation=Vector3(-.3-.41*wind,(.43*wind-.104)*handedness,-.35*handedness)
 
 
 
@@ -213,6 +299,8 @@ func arrive(ride:Node3D,time:float) ->void:
 	torso.rotation=Vector3(-.194*(1.-off)-.038,.066*swing,swing*.046)
 	torso.position.y=.586
 	head.rotation=Vector3(-.096*off,.167*sin(time*3.),.039*cos(time*6.))
+	if bowler!=0:
+		characters[bowler].animate(self,time)
 	hat.rotation.z=.131+.071*sin(time*6.9)
 	pom.position.y=-.033+.035*sin(time*9.)
 	balance.rotation=Vector3(1.19*(1.-off)+.518*swing,0,-.11-.46*vault)
@@ -237,12 +325,6 @@ func reset_pose()->void:
 
 
 func armour() -> void:
-	var enamel:=S.shader_surface(preload("res://assets/shaders/lacquer.gdshader"))
-	var red_edge:=S.solid("ad1e25",.283,.233)
-	var antique:=S.solid("aa5626",.237,.53)
-	var forest:=S.solid("0e4440",.26,.38)
-	var gem:=S.lit("47e6c6",.83)
-	var trim_dark:=S.solid("481222",.42,.184)
 	for side in [-1.,1.]:
 		var shoulder:=balance if side<0 else arm
 		var plate:=S.group(shoulder,"Pauldron",Vector3(.028*side,-.051,0))
@@ -326,3 +408,53 @@ func armour() -> void:
 			Vector4(.106,-.266,-.317,.057),Vector4(.064,-.343,-.303,.046),
 			Vector4(.091,-.413,-.31,.008)],beard,.68,.135,16,4)
 
+
+
+func roll(flight:float,hook:int) -> void:
+	# Spin out from under the glove. A downward-facing first turn prevents
+	# a flash of the holes as hand and ball separate, including at low FPS.
+	holes.rotation=Vector3(2.91,-.46*handedness,0)
+	holes.visible=flight>0.
+	ball.rotation=Vector3(-.3-flight*Rink.SPEED/Rink.BALL_RADIUS,
+		-.104*handedness+flight*hook*2.7,-.35*handedness-flight*hook*1.64)
+
+
+func dress(suit:int,finish:int,former:int=0) -> void:
+	if star_id!=former:
+		star_id=former
+		keepsake.visible=former>0
+		if former>0:
+			var tint:=Color(["","ffc020","d5e6ff","d95a21","42e8ff"][former])
+			star_metal.albedo_color=tint
+			star_metal.emission=tint
+			star_inlay.albedo_color=tint.lightened(.6)
+			star_inlay.emission=tint.lightened(.6)
+	if finish!=ball_id:
+		ball_id=finish
+		resin.set_shader_parameter("medal",finish)
+	if suit==suit_id:
+		return
+	suit_id=suit
+	var p:Array=PALETTES[suit]
+	red.set_shader_parameter("dye",Color(p[0]))
+	scarlet.set_shader_parameter("dye",Color(p[1]))
+	trim.set_shader_parameter("dye",Color(p[2]))
+	trim.set_shader_parameter("trim",Color(p[3]))
+	trim.set_shader_parameter("pattern",suit)
+	fur.set_shader_parameter("dye",Color(p[7]))
+	fancy.set_shader_parameter("dye",Color("193f39") if suit==0 else Color(p[2]))
+	fancy.set_shader_parameter("trim",Color("ebbc63") if suit==0 else Color(p[3]))
+	mitten.albedo_color=Color(p[8])
+	brass.albedo_color=Color(p[4])
+	thread.albedo_color=Color("c17d39") if suit==0 else Color(p[4]).darkened(.2)
+	antique.albedo_color=Color("aa5626") if suit==0 else Color(p[4]).darkened(.34)
+	red_edge.albedo_color=Color("ad1e25") if suit==0 else Color(p[1])
+	forest.albedo_color=Color(p[5])
+	trim_dark.albedo_color=Color("481222") if suit==0 else Color(p[2]).darkened(.35)
+	gem.albedo_color=Color(p[6])
+	gem.emission=Color(p[6])
+	enamel.set_shader_parameter("low",Color(p[0]).darkened(.29))
+	enamel.set_shader_parameter("high",Color(p[1]))
+	crown.visible=suit==5
+	if bowler!=0:
+		characters[bowler].tiara.visible=suit==5

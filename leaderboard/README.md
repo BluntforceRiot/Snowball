@@ -22,13 +22,14 @@ In another terminal, run `node tests/board.mjs` from this directory. The integra
 
 ```sh
 SNOWBALL_TEST_DIR="$PWD/work/qa" godot --path work/Snowball --audio-driver Dummy --script ../qa/leaderboard.gd
+SNOWBALL_TEST_DIR="$PWD/work/qa" godot --headless --path work/Snowball --script ../qa/locker.gd
 ```
 
-Both tests use loopback. Keep the local preview separate from public standings. For a fork, deploy your own Worker with a D1 binding and migration, set the allowed web origin in `worker/scores.ts`, change `URL` in the game client and rebuild the game. Use HTTPS for a hosted board. The local Wrangler configuration contains a placeholder database ID.
+The tests use loopback. Keep the local preview separate from public standings. For a fork, deploy your own Worker with a D1 binding and migration, set the allowed web origin in `worker/scores.ts`, change `URL` in the game client and rebuild the game. Use HTTPS for a hosted board. The local Wrangler configuration contains a placeholder database ID.
 
 ## Rank and privacy rules
 
-The client requests standings only when a player opens the board. Posting requires a finished game and an explicit confirmation. `GET /api/scores?mode=all&page=0` returns up to six scores with ranks. Modes are `all`, `normal` and `hard`. Each list sorts by highest total first and older entry ID first for ties. Equal totals share a rank even across pages.
+The board reads standings on demand. If the device has a confirmed entry for the selected mode, the locker also reads the public mode and overall standings to update rewards when playing, opening the locker or refreshing scores. These reads use only mode and page parameters. Matching and keepsake history stay on the device. Posting requires a finished game and an explicit confirmation. `GET /api/scores?mode=all&page=0` returns up to six scores with ranks. Modes are `all`, `normal` and `hard`. Each list sorts by highest total first and older entry ID first for ties. Equal totals share a rank even across pages.
 
 `POST /api/scores` accepts a JSON body with a plain text content type. The service validates the name, checks legal rack totals and bonus throws, and recomputes the score from all ten frames. It uses the reported difficulty and rolls. This is a casual leaderboard without accounts or verified game replays.
 

@@ -1,4 +1,4 @@
-SNOWBALL   /   Windows x64   /   1.2.0
+SNOWBALL   /   Windows x64   /   1.3.0
 
 1. Choose Extract All on the ZIP before playing.
 2. Keep both programs together. Open Snowball Launcher.exe.
@@ -12,6 +12,9 @@ Watch the gold marker. Press Space or tap Roll to release the ball.
 H changes hands. Q, W and E switch between left hook, straight and
 right hook. C shows the remaining snowmen. Esc pauses the game.
 For younger players, turn on Family voices in Settings before playing.
+
+Open Locker to choose Santa or Mrs. Claus and try on a suit. Score 251
+or more in either mode to unlock Rudolph. Older personal bests count.
 
 At the end of a game you can choose Yes, enter name to share your score.
 Use up to 12 letters. Choose No thanks to stay private. The Leaderboard

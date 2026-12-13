@@ -22,6 +22,7 @@ var effects:=Details.new()
 var audio:=Sound.new()
 var hud:=Interface.new()
 var board:=preload("res://src/leaderboard.gd").new()
+var locker:=preload("res://src/locker.gd").new()
 var pins:Array[Node3D]=[]
 var rink:=Rink.new()
 var card:=Scorecard.new()
@@ -39,6 +40,7 @@ var sweep_speed: float = SWEEP_RATES[0]
 var age:=0.
 var clock:=0.
 var next_taunt:=0.
+var gear_call_used:=false
 var fired:=false
 var screamed:=false
 var splashed:=false
@@ -81,6 +83,8 @@ func _ready() -> void:
 		audio.set(key,config.get_value("audio",key,audio.get(key)))
 	board.game=self
 	add_child(board)
+	locker.game=self
+	add_child(locker)
 	add_child(audio)
 	scene.build(self)
 	santa.build(scene)
@@ -91,6 +95,8 @@ func _ready() -> void:
 		pin.build(scene,i)
 		pins.append(pin)
 	_batch_meshes()
+	locker.choose(locker.active())
+	locker.wear()
 	_apply_graphics()
 	get_viewport().size_changed.connect(_resize_view)
 	var ui:=CanvasLayer.new()
@@ -162,6 +168,7 @@ func _notification(what:int)->void:
 func start(intro:bool=false) -> void:
 	card=Scorecard.new()
 	board.new_game()
+	locker.start_match()
 	clock=0.
 	phase="aim"
 	streak=0
@@ -180,6 +187,7 @@ func start(intro:bool=false) -> void:
 
 
 func _new_shot(full:bool)->void:
+	locker.wear()
 	phase="aim"
 	age=0.
 	sweep=1. if card.cursor%2==0 else -1.
@@ -198,7 +206,10 @@ func _new_shot(full:bool)->void:
 	splashed=false
 	focus_timer=0.
 	outcome=""
+	gear_call_used=false
 	next_taunt=randf_range(2.8,4.2)
+	if frame==0 and ball_number==1:
+		next_taunt=.52
 	var kind:=0
 	if ball_number==1 and frame in [1,4,7,9]:
 		kind=1 if frame in [1,7] else 2
@@ -280,6 +291,7 @@ func _score()->void:
 			outcome="Double!"
 		elif streak==3:
 			outcome="Turkey!"
+			quip="turkey"
 		elif streak>3:
 			outcome="%d in a row!"%streak
 		audio.play("strike",-7.)
@@ -292,6 +304,12 @@ func _score()->void:
 			audio.play("spare",-7.)
 		elif rink.knocked==0:
 			quip="miss"
+			if rink.gutter:
+				var choice:=randf()
+				if santa.ball_id>0 and choice<.27:
+					quip="blingmiss"
+				elif choice<.60:
+					quip="gutter"
 			outcome="Gutter ball!" if rink.gutter else "Miss!"
 			if not splashed:
 				audio.play("miss",-7.)
@@ -306,8 +324,9 @@ func _score()->void:
 			effects.burst(Vector3(side*1.19,.16,-6.48),65,true)
 	if wildlife.grabbed and frame==4 and not strike and rink.knocked>0:
 		quip="animal"
-	audio.say(quip,_standing())
+	audio.say(audio.reaction(quip),_standing())
 	if card.finished():
+		locker.announce(card.total())
 		new_record=card.total()>best()
 		if new_record:
 			config.set_value("records","hard" if hard else "standard",card.total())
@@ -332,6 +351,9 @@ func _process(dt:float)->void:
 	var delta:=minf(.10,dt)
 	audio.tick(delta)
 	hud.animate(delta)
+	if screen=="locker":
+		locker.preview(delta)
+		return
 	if screen!="play":
 		return
 	age+=delta
@@ -348,7 +370,13 @@ func _process(dt:float)->void:
 			aim=signf(aim)*(2.*Rink.MAX_AIM-absf(aim))
 			sweep*=-1
 		if age>=next_taunt:
-			audio.say("idle",_standing())
+			var category:="idle"
+			var opening:=not gear_call_used and frame==0 and ball_number==1
+			if not gear_call_used:
+				if not opening or randf()<.49:
+					category=audio.banter(santa.ball_id,santa.suit_id,santa.star_id,opening)
+				gear_call_used=true
+			audio.say(audio.reaction(category,opening),_standing())
 			next_taunt=age+randf_range(4.2,6.2)
 	elif phase=="swing" and age>=SWING:
 		_release()
@@ -372,7 +400,7 @@ func _draw_scene()->void:
 	santa.ball.visible=not delivered or (flight<1.82 and rink.position.y> -10.5)
 	if delivered:
 		santa.ball.position=Vector3(rink.position.x,Rink.BALL_RADIUS-(.16 if rink.gutter else 0.),rink.position.y)
-		santa.ball.rotation=Vector3(-flight*Rink.SPEED/Rink.BALL_RADIUS,flight*hook*2.7,-flight*hook*1.64)
+		santa.roll(flight,hook)
 		wildlife.race(flight,santa.ball.position,audio)
 	effects.shadow_at(10,santa.ball.position,.978 if santa.ball.visible else 0.)
 	effects.guide.visible=(ready or phase=="swing") and not hard
@@ -435,6 +463,15 @@ func _input(event:InputEvent)->void:
 		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
+	if screen=="locker":
+		match event.keycode:
+			KEY_ESCAPE: action("back")
+			KEY_ENTER,KEY_KP_ENTER: action("wear")
+			KEY_LEFT,KEY_UP: action("suit_"+str(wrapi(locker.display_suit-1,0,locker.SUITS.size())))
+			KEY_RIGHT,KEY_DOWN: action("suit_"+str(wrapi(locker.display_suit+1,0,locker.SUITS.size())))
+			KEY_SPACE: action("turn")
+			KEY_1,KEY_2,KEY_3: action("character_"+str(event.keycode-KEY_1))
+		return
 	if screen=="scores":
 		board.key(event)
 		return
@@ -471,11 +508,17 @@ func _input(event:InputEvent)->void:
 
 
 func action(cmd:String)->void:
+	if screen=="locker":
+		locker.action(cmd)
+		audio.play("click",-14.,randf_range(.96,1.045))
+		return
 	if screen=="scores":
 		board.action(cmd)
 		return
 	var ready:=screen=="play" and phase=="aim"
 	match cmd:
+		"locker":
+			locker.open()
 		"leaderboard":
 			board.open(false)
 		"submit":
@@ -489,8 +532,10 @@ func action(cmd:String)->void:
 			_skip()
 		"mode":
 			hard=not hard
+			locker.choose(locker.active())
 		"standard","hard":
 			hard=cmd=="hard"
+			locker.choose(locker.active())
 		"family":
 			audio.family=not audio.family
 			audio.hush()
@@ -618,7 +663,7 @@ func _batch_meshes()->void:
 	S.bake(scene.ride,scene.ride.wheels)
 	for wheel in scene.ride.wheels:
 		S.bake(wheel,[])
-	var parts: Array=[santa.torso,santa.head,santa.arm,santa.balance,santa.hat,santa.pom,santa.ball]
+	var parts: Array=[santa.torso,santa.hem,santa.head,santa.arm,santa.balance,santa.hat,santa.pom,santa.ball,santa.holes]
 	parts.append_array(santa.legs)
 	for part in parts:
 		S.bake(part,parts)
