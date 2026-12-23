@@ -339,6 +339,10 @@ func preview(dt:float)->void:
 	cam.fov=45. if display_bowler==2 else 44.
 	cam.position=Vector3(0,1.33,6.37)
 	cam.look_at(Vector3(0,1.11 if display_bowler==2 else 1.06,2.56))
+	if game.hud.mobile.compact:
+		game.hud.mobile.frame_bowler(s,cam,offset)
+	else:
+		cam.projection=Camera3D.PROJECTION_PERSPECTIVE
 	game.effects.shadow_at(10,s.ball.position,.97)
 	game.scene.drift(game.hud.t,.28)
 
@@ -386,6 +390,7 @@ func action(cmd:String)->void:
 				else:
 					preference[wearer()]=-2 if ice() else -1
 			save()
+		game.scene.camera.projection=Camera3D.PROJECTION_PERSPECTIVE
 		game.santa.reset_pose()
 		game.santa.set_hand(game.lefty)
 		wear()

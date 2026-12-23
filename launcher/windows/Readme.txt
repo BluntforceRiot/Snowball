@@ -1,4 +1,4 @@
-SNOWBALL   /   Windows x64   /   1.3.0
+SNOWBALL   /   Windows x64   /   1.3.1
 
 1. Choose Extract All on the ZIP before playing.
 2. Keep both programs together. Open Snowball Launcher.exe.

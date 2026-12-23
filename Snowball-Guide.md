@@ -1,17 +1,23 @@
-# Snowball 1.3
+# Snowball 1.3.1
 
 Santa has one ball, ten loud snowmen and a frozen lane on Lake Superior. Wait for the gold marker to sweep across the meter. Press **Space** or tap **Roll** as it crosses your target. The release locks immediately. The swing and the roll follow.
 
 ## Start playing
 
-- **Browser or iPad** — [Open Snowball](https://bluntforceriot.github.io/Snowball/) and tap Play to start the sound. Use landscape orientation.
-- **Debian x86-64** — Open `snowball-bowling_1.3.0-1_amd64.deb` with the package installer and launch Snowball from Games.
+- **Browser, iPhone or iPad** — [Open Snowball](https://bluntforceriot.github.io/Snowball/) and tap Play to start the sound. Play in portrait or landscape. Rotate your device at any time.
+- **Debian x86-64** — Open `snowball-bowling_1.3.1-1_amd64.deb` with the package installer and launch Snowball from Games.
 - **Portable Linux x86-64** — Make `Snowball.x86_64` executable in Properties, then run it.
-- **Windows x64** — Download the [game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball-Windows.zip). Choose **Extract All**, keep both programs together, then open `Snowball Launcher.exe`. Choose **Full screen** if desired. If the game won’t start, select **Compatibility mode** to use OpenGL. You can also run the [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball.exe) directly. Both Windows programs are unsigned.
+- **Windows x64** — Download the [game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.1/Snowball-Windows.zip). Choose **Extract All**, keep both programs together, then open `Snowball Launcher.exe`. Choose **Full screen** if desired. If the game won’t start, select **Compatibility mode** to use OpenGL. You can also run the [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.1/Snowball.exe) directly. Both Windows programs are unsigned.
 
 [Find all downloads and checksums on GitHub](https://github.com/BluntforceRiot/Snowball/releases/latest).
 
 Your first game after launch opens with a ride into the lodge. Press Space or tap **Skip** to go straight to the lane. During play, pause before switching windows. Your personal bests and settings stay on that device or browser.
+
+## Playing on a phone
+
+Tap the **four corners** at the top right of the title screen or choose **Full screen** in Settings or Pause. Tap again to leave full screen. If your browser can’t hide its bars, Snowball shows how to install the Home Screen version.
+
+In portrait the scorecard sits above the lane. Tap **Roll** to lock your aim. The row below changes your throwing hand and shot. In landscape the controls sit side by side. Tap the pin map for a closer look. The **Locker** has separate Bowler, Suits and Balls tabs. Tap **Equip & return** to keep your choices.
 
 ## Sharing a score
 
@@ -70,7 +76,7 @@ The board saves best scores, so the locker can miss a short reign between checks
 | Inspect the snowmen | C | Tap the pin map |
 | Pause or go back | Esc | Tap the pause icon or Back |
 | Mute or restore sound | M | Tap the speaker |
-| Fullscreen on desktop | F11 or Alt + Enter | Tap the corners icon on the title screen |
+| Full screen | F11 or Alt + Enter on desktop | Tap the corners icon on the title screen |
 | Show the frame rate | F3 | Settings → Graphics → FPS counter |
 
 **Normal** shows a dotted path. Wait for the marker to cross the center for a straight strike. A hook bends late, so start on the other side of your target. The release locks the instant you press or tap. The game adds no random error in Normal.
@@ -93,20 +99,22 @@ Open **Settings → Graphics**. Smooth is the default. The frame limit is a ceil
 | Fast | Reduces 3D resolution and some lighting effects. Try this first if motion stutters or the device heats up. |
 | Native | Uses the full window resolution. Use F11 on a 4K desktop to render at 3840 × 2160. This mode costs more GPU time. |
 
-The interface stays at display resolution. The 3D models, animation, lights and snow render in game. The painted backdrop and title card have fixed texture resolutions. The mobile web release reduces model complexity and lighting costs. It needs a browser with WebGL 2, WebAssembly and gzip decompression streams. Actual performance depends on the tablet.
+Phone browsers use up to two rendering pixels per screen point to keep the controls sharp. The 3D models, animation, lights and snow render in game. The painted backdrop and title card have fixed texture resolutions. The mobile web release reduces model complexity and lighting costs. It needs a browser with WebGL 2, WebAssembly and gzip decompression streams. Actual performance depends on your device.
 
-## Put Snowball on an iPad
+## Put Snowball on an iPhone or iPad
 
 1. Open [Snowball](https://bluntforceriot.github.io/Snowball/) in Safari. Tap **Share → Add to Home Screen**. Look under **View More** if needed.
-2. Enable **Open as Web App** if offered, then tap **Add**. See [Apple’s iPad guide](https://support.apple.com/en-gb/guide/ipad/ipad8f1f7a29/27/ipados/27).
+2. Enable **Open as Web App** if offered, then tap **Add**. See Apple’s instructions for [iPhone](https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/27/ios/27) or [iPad](https://support.apple.com/en-gb/guide/ipad/ipad8f1f7a29/27/ipados/27).
 3. Open the new icon online. Let the game finish loading and tap **Play**. The game caches its files for later offline play. If the browser clears them, open it online again.
-4. Start with **Settings → Graphics → Smooth** and a **60 FPS** limit. Try **Fast** if the tablet gets warm or stutters.
+4. Start with **Settings → Graphics → Smooth** and a **60 FPS** limit. Try **Fast** if your device gets warm or stutters.
+
+A Home Screen app may have its own save. Keep the browser or app you used to post a score so you can still update that score and use your saved rewards. Keep your site data when upgrading.
 
 For self-hosting, unpack `Snowball-iPad-GitHub-Pages.zip` on an HTTPS server, preserving all files in the same directory. The browser needs to load the page from a web server. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) covers publishing a branch or folder. Other web hosts can run the game offline after caching it. To support online rankings at a different origin, follow the [leaderboard setup](https://github.com/BluntforceRiot/Snowball/tree/main/leaderboard).
 
 ## Updating from an earlier version
 
-On desktop, replace the portable file or install the new Debian package. Quit and reopen Snowball. In a browser or on iPad, open the game while online and let it finish loading. Reopen it once so the new offline copy takes over. Check **Settings → Credits** for version **1.3.0**. Existing scores and settings use the same save location.
+On desktop, replace the portable file or install the new Debian package. Quit and reopen Snowball. On the web, including the Home Screen app, open the game while online and let it finish loading. Reopen it once so the new offline copy takes over. Check **Settings → Credits** for version **1.3.1**. Existing scores and settings use the same save location.
 
 ## Balance checks
 
@@ -118,7 +126,7 @@ The test program also estimates how often a player aiming straight down the midd
 
 Snowball starts in **Smooth** with a 120 FPS ceiling. A lower refresh rate, a slower device or battery saving can further limit the frame rate. For an iPad, start in Smooth with a 60 FPS limit. Switch to Fast if sustained play gets warm or stutters.
 
-Two runs in hardware-accelerated Chromium on the same Radeon 880M laptop used an 1180 × 820 touch viewport. Each frame-rate sample spans about 4.3 seconds.
+Two runs before the 1.3.1 mobile update in hardware-accelerated Chromium on the same Radeon 880M laptop used an 1180 × 820 touch viewport. Each frame-rate sample spans about 4.3 seconds.
 
 | Web scene | Before the snow and lighting changes | Optimized |
 | --- | ---: | ---: |
@@ -126,7 +134,7 @@ Two runs in hardware-accelerated Chromium on the same Radeon 880M laptop used an
 | Fast while aiming | 76.5 FPS | 119.9 FPS |
 | Fast during a roll | 71.8 FPS | 118.9 FPS |
 
-Fast reduced the average number of drawing commands during the roll from 1,647 to 802. The 95th-percentile frame time dropped from 23.4 ms to 9.4 ms. These are short laptop measurements. The Linux WebKit touch test also confirmed offline reloads after a complete first visit. Performance, audio and installation on a physical iPad remain unverified.
+Fast reduced the average number of drawing commands during the roll from 1,647 to 802. The 95th-percentile frame time dropped from 23.4 ms to 9.4 ms. These are short laptop measurements. The Linux WebKit touch test also confirmed offline reloads after a complete first visit. Performance, audio and installation on physical iPhones and iPads remain unverified.
 
 On Linux, with VSync disabled for measurement, the 1920 × 1080 test started at 48 FPS while aiming with the earlier full-resolution settings. The final Smooth test rendered the 3D scene at 1440 × 810 and averaged 141 FPS while aiming before applying the normal 120 FPS limit. The optimized build draws small snowflakes in batches, combines static parts of the models and preloads sound effects and speech. The 60 FPS video is a fixed-step recording of gameplay with timed inputs, captured in Native mode. It is independent of the live laptop measurements.
 

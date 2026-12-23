@@ -4,7 +4,7 @@ config_version=5
 
 config/name="Snowball"
 config/description="Holiday bowling at the Snowglobe Lodge"
-config/version="1.3.0"
+config/version="1.3.1"
 run/main_scene="res://src/game.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://assets/icon.svg"
@@ -17,10 +17,9 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-window/stretch/aspect.web="keep"
+window/handheld/orientation.web=6
 window/handheld/orientation=0
 window/dpi/allow_hidpi=true
-window/dpi/allow_hidpi.web=false
 
 [input_devices]
 

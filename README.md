@@ -14,14 +14,16 @@ Snowball is a free, independent holiday bowling game inspired by the old *Elf Bo
 
 | Platform | Download and play |
 | --- | --- |
-| Windows x64 | **[Game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball-Windows.zip)** · Choose **Extract All**, then open `Snowball Launcher.exe`. The [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball.exe) also runs by itself. |
-| Debian x86-64 | **[Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/snowball-bowling_1.3.0-1_amd64.deb)** · Install and open Snowball from Games. |
-| Linux x86-64 | **[Portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.0/Snowball.x86_64)** · Mark the file executable and open it. |
-| iPad and browsers | **[Open the game](https://bluntforceriot.github.io/Snowball/)** · Turn sideways and tap Play. In Safari, use **Share → Add to Home Screen** for an icon. |
+| Windows x64 | **[Game and launcher ZIP](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.1/Snowball-Windows.zip)** · Choose **Extract All**, then open `Snowball Launcher.exe`. The [standalone game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.1/Snowball.exe) also runs by itself. |
+| Debian x86-64 | **[Debian package](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.1/snowball-bowling_1.3.1-1_amd64.deb)** · Install and open Snowball from Games. |
+| Linux x86-64 | **[Portable game](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.1/Snowball.x86_64)** · Mark the file executable and open it. |
+| Phones, tablets and browsers | **[Open the game](https://bluntforceriot.github.io/Snowball/)** · Play upright or sideways. Tap the corners icon for full screen. |
 
-The Windows downloads are unsigned. Choose **Compatibility mode** in the launcher if the normal graphics mode won’t open. We tested the Windows build under Wine and touch and offline play in Linux WebKit. Physical Windows PCs and iPads remain untested.
+**On a phone** you can rotate in the middle of a game. The lane, scorecard and menus follow you. Open **Full screen** from Settings or Pause. If Safari shows instructions, use **Share → Add to Home Screen** and launch from the icon. [See the phone layout](https://github.com/BluntforceRiot/Snowball/releases/download/v1.3.1/Snowball-Mobile.png) · [iPhone and iPad setup](Snowball-Guide.md#put-snowball-on-an-iphone-or-ipad)
 
-The web game starts with **Family voices** enabled. On desktop, turn it on in Settings for milder jokes and captions. [All release files and checksums](https://github.com/BluntforceRiot/Snowball/releases/tag/v1.3.0) · [Cover art and screenshots](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Press-Kit.zip)
+The Windows downloads are unsigned. Choose **Compatibility mode** in the launcher if the normal graphics mode won’t open. We tested the Windows build under Wine and touch and offline play in Linux WebKit. Physical Windows PCs, iPhones and iPads remain untested.
+
+The web game starts with **Family voices** enabled. On desktop, turn it on in Settings for milder jokes and captions. [All release files and checksums](https://github.com/BluntforceRiot/Snowball/releases/tag/v1.3.1) · [Cover art and screenshots](https://github.com/BluntforceRiot/Snowball/releases/download/v1.1.0/Snowball-Press-Kit.zip)
 
 ## The bowler’s locker
 
@@ -96,6 +98,8 @@ SNOWBALL_TEST_DIR="$PWD/work/qa" godot --path work/Snowball --resolution 1920x10
 ```
 
 The balance test rolls 493 positions per hand and shot type. It checks mirrored leaves, single-pin pickups, and the width of the strike window. It also models different amounts of timing error over a twelve-strike game. The timing model runs only in the test.
+
+With an active display, run `SNOWBALL_TEST_DIR="$(mktemp -d)" godot --path work/Snowball --audio-driver Dummy --script ../qa/mobile.gd` to capture the menus, lane and locker at eight sizes. The test checks that each button is reachable, sits inside the safe area and has no overlapping target.
 
 To exercise touch controls and offline loading, install Python Playwright with its WebKit runtime. Run `python3 work/qa/tablet.py webkit` against the local server above. Set `SNOWBALL_URL` to test a deployed copy. Captures go to `work/qa/`.
 

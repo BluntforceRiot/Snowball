@@ -1,3 +1,10 @@
+snowball-bowling (1.3.1-1) unstable; urgency=medium
+
+  * Update mobile layouts and add browser fullscreen controls.
+  * Keep native input, scoring and saved games compatible.
+
+ -- BluntforceRiot <129480605+BluntforceRiot@users.noreply.github.com>  Wed, 23 Dec 2026 17:10:14 -0500
+
 snowball-bowling (1.3.0-1) unstable; urgency=medium
 
   * Improve Santa's grip and release for either hand.

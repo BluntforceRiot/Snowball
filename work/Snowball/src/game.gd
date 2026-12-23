@@ -440,18 +440,23 @@ func _draw_scene()->void:
 	var from:=Vector3(0,2.34,6.72)
 	var to:=Vector3(.32*side,1.56,-2.66)
 	var look:=Vector3(0,.36,-1.18).lerp(Vector3(0,.498,-7.21),camera_blend)
+	var aspect:=get_viewport().get_visible_rect().size.aspect()
+	var narrow:=1.-smoothstep(.54,1.24,aspect)
+	from+=Vector3(-.46*side,1.29,.33)*narrow
+	look+=Vector3(-.175*side,-.36,-.55)*narrow*(1.-camera_blend)
 	camera.position=from.lerp(to,camera_blend)
 	if rink.first_hit>=0. and flight-rink.first_hit<.26:
 		var force:=.023*(1.-(flight-rink.first_hit)/.26)
 		camera.position+=Vector3(sin(clock*84.),cos(clock*108.),0)*force
 	camera.fov=lerpf(38.5,35.2,camera_blend)
+	camera.fov=maxf(camera.fov,rad_to_deg(2.*atan(lerpf(.345,.459,camera_blend)/maxf(aspect,.32))))
 	camera.look_at(look)
-	scene.drift(clock,.262+camera_blend*.037)
+	scene.drift(clock,.262+camera_blend*.037+narrow*.065)
 
 
 func _input(event:InputEvent)->void:
 	if event is InputEventMouseButton and event.pressed:
-		var mouse:Vector2=event.position
+		var mouse:Vector2=hud.mobile.point(event.position)
 		if event.button_index==MOUSE_BUTTON_LEFT:
 			var command:String=hud.hit(mouse)
 			if command!="":
@@ -508,8 +513,15 @@ func _input(event:InputEvent)->void:
 
 
 func action(cmd:String)->void:
+	if cmd=="full" and hud.mobile.browser:
+		hud.mobile.browser.toggle()
+		return
 	if screen=="locker":
-		locker.action(cmd)
+		if cmd.begins_with("tab_") or cmd.begins_with("choose_"):
+			hud.mobile.locker_page=cmd.get_slice("_",1).to_int()
+			hud.refresh()
+		else:
+			locker.action(cmd)
 		audio.play("click",-14.,randf_range(.96,1.045))
 		return
 	if screen=="scores":
@@ -518,6 +530,7 @@ func action(cmd:String)->void:
 	var ready:=screen=="play" and phase=="aim"
 	match cmd:
 		"locker":
+			hud.mobile.locker_page=0
 			locker.open()
 		"leaderboard":
 			board.open(false)
@@ -637,6 +650,11 @@ func _cutscene()->void:
 	var look:=Vector3(-5.471,.924,-4.05).lerp(Vector3(-4.81,.933,-3.84),drift_in)
 	look=look.lerp(santa.position+Vector3.UP*.885,smoothstep(1.98,3.64,age))
 	look=look.lerp(Vector3(0,.36,-1.18),smoothstep(3.66,4.94,age))
+	var aspect:=get_viewport().get_visible_rect().size.aspect()
+	var narrow:=1.-smoothstep(.54,1.24,aspect)
+	scene.camera.position+=Vector3(-.46*(1. if not lefty else -1.),1.29,.33)*narrow*follow
+	look+=Vector3(-.175*(1. if not lefty else -1.),-.36,-.55)*narrow*follow
+	scene.camera.fov=maxf(scene.camera.fov,rad_to_deg(2.*atan(lerpf(.41,.345,follow)/maxf(aspect,.32))))
 	scene.camera.look_at(look)
 	scene.drift(clock,.417-follow*.155)
 	if age>=4.97:
@@ -690,6 +708,11 @@ func _resize_view() -> void:
 	var pixels:float=[810.,648.,10000.][quality]
 	if OS.has_feature("web"):
 		pixels=[810.,576.,10000.][quality]
+		if dims.x<dims.y:
+			edge=maxf(1.,maxf(dims.y/16.,dims.x/9.))
+		hud.mobile.layout(true)
+		if screen=="pause" and phase!="entrance" and hud.is_node_ready():
+			_draw_scene()
 	view.scaling_3d_scale=clampf(pixels/(9.*edge),.25,1.)
 
 

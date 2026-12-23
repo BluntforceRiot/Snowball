@@ -1,0 +1,120 @@
+<style>
+:root {
+  --top:env(safe-area-inset-top,0px);
+  --right:env(safe-area-inset-right,0px);
+  --bottom:env(safe-area-inset-bottom,0px);
+  --left:env(safe-area-inset-left,0px);
+  overscroll-behavior:none;
+}
+body {overscroll-behavior:none;}
+#canvas {touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+/* Match Godot's full-screen control. A native button keeps Safari's trusted
+   click all the way to requestFullscreen, even on touch-only devices. */
+#screen-mode {position:fixed;z-index:3;background:transparent;border:0;cursor:pointer;border-radius:12px;touch-action:manipulation;}
+#screen-mode:focus-visible {outline:3px solid #73efd7;}
+#screen-tips {
+  position:fixed;inset:0;z-index:5;overflow:auto;overscroll-behavior:contain;
+  padding:calc(12px + var(--top)) calc(16px + var(--right)) calc(12px + var(--bottom)) calc(16px + var(--left));
+  background:#020e22bd;touch-action:pan-y;display:flex;
+}
+#screen-tips[hidden],#screen-mode[hidden] {display:none;}
+#screen-tips section {
+  box-sizing:border-box;margin:auto;width:min(430px,100%);background:#0d2244;
+  padding:clamp(15px,4vh,30px);border:1px solid #69b6cb;border-radius:24px;
+  box-shadow:0 14px 52px #00112680;font:500 16px/1.4 system-ui,sans-serif;
+}
+#screen-tips h2 {margin:0;color:#fff8ea;font-size:clamp(21px,4vh,27px);}
+#screen-tips p {color:#d9edff;margin:12px 0;}
+#screen-tips b {color:#73efd7;}
+#screen-tips button {min-height:46px;width:100%;background:#ffce68;color:#0b1b35;font:bold 17px system-ui,sans-serif;border-radius:14px;border:none;cursor:pointer;}
+@media (max-height:410px) {#screen-tips section {font-size:14px;width:min(540px,100%);} #screen-tips p {margin:8px 0;}}
+</style>
+<button type="button" hidden id="screen-mode" aria-label="Full screen"></button>
+<div id="screen-tips" role="dialog" aria-modal="true" aria-labelledby="screen-heading" hidden>
+  <section>
+    <h2 id="screen-heading">Play without browser bars</h2>
+    <p id="screen-help"></p>
+    <p>Turn your device to play upright or sideways. Keep this browser’s data for existing scores and rewards.</p>
+    <button type="button" id="close-tips">Back to Snowball</button>
+  </section>
+</div>
+<script>
+(() => {
+  const button = document.getElementById('screen-mode');
+  const tips = document.getElementById('screen-tips');
+  const close = document.getElementById('close-tips');
+  const game = document.getElementById('canvas');
+  const root = document.documentElement;
+  const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = () => navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  const full = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function help() {
+    const text = document.getElementById('screen-help');
+    if (standalone()) {
+      text.textContent = 'Snowball is already running as a Home Screen app. The remaining system controls are managed by your device.';
+    } else if (apple) {
+      text.innerHTML = 'In Safari, tap <b>Share → Add to Home Screen</b>. Enable <b>Open as Web App</b> if offered, tap <b>Add</b>, then launch Snowball from its icon.';
+    } else {
+      text.innerHTML = 'This browser couldn’t enter full screen. Open Snowball in your regular browser and choose <b>Install app</b> or <b>Add to Home Screen</b> if offered.';
+    }
+    tips.hidden = false;
+    game.inert = true;
+    close.focus();
+  }
+  function dismiss() {
+    tips.hidden = true;
+    game.inert = false;
+    game.focus({preventScroll:true});
+  }
+  async function toggle() {
+    try {
+      if (full()) {
+        await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else {
+        const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (!enter || (document.fullscreenEnabled ?? document.webkitFullscreenEnabled) === false) {
+          help();
+          return;
+        }
+        await enter.call(root);
+      }
+      if (tips.hidden) game.focus({preventScroll:true});
+    } catch (_) { help(); }
+  }
+  button.addEventListener('click', toggle);
+  close.addEventListener('click', dismiss);
+  tips.addEventListener('click', event => { if (event.target === tips) dismiss(); });
+  window.addEventListener('keydown', event => {
+    if (tips.hidden) return;
+    if (event.key === 'Escape') dismiss();
+    if (event.key === 'Tab') { event.preventDefault(); close.focus(); }
+    event.stopImmediatePropagation();
+  },true);
+  const screen = window.snowballScreen = {
+    revision:0, left:0, top:0, right:0, bottom:0, active:false, installed:false, toggle,
+    place(x,y,w,h) {
+      button.hidden = !w;
+      if (!w) return;
+      Object.assign(button.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+    }
+  };
+  function measure() {
+    const css = getComputedStyle(root);
+    for (const edge of ['left','top','right','bottom']) {
+      const size = edge === 'top' || edge === 'bottom' ? innerHeight : innerWidth;
+      screen[edge] = (parseFloat(css.getPropertyValue('--'+edge)) || 0) / Math.max(size,1);
+    }
+    screen.active = !!full();
+    screen.shortEdge = Math.min(innerWidth,innerHeight);
+    screen.installed = !!standalone();
+    button.setAttribute('aria-label',screen.active ? 'Exit full screen' : 'Full screen');
+    screen.revision++;
+  }
+  for (const event of ['resize','pageshow','orientationchange','fullscreenchange','webkitfullscreenchange']) {
+    window.addEventListener(event,measure);
+  }
+  window.visualViewport?.addEventListener('resize',measure);
+  measure();
+})();
+</script>

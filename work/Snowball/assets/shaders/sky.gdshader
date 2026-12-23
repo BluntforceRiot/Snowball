@@ -4,6 +4,10 @@ uniform float horizon = 0.36;
 
 void fragment() {
 	vec2 p = UV;
+	// Crop the lake panorama on narrow displays instead of squeezing it.
+	float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+	float crop = clamp(aspect / 1.77778, 0.23, 1.0);
+	p.x = mix(0.36, p.x, crop);
 	p.y = 0.548 + (p.y - horizon) * min(1.67,.54/horizon);
 	p.y = min(.992,p.y);
 	float blend = smoothstep(0.12,0.32,p.y) * (1.0 - smoothstep(0.38,0.55,p.y));

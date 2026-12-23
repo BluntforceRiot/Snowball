@@ -23,14 +23,19 @@ s=s.replace(marker,"""const request = file.endsWith('index.wasm')
             })
             : fetch(file);
         return request.then(function (response) {""")
+# Preserve crisp type on phones without allocating a 3x (or 4x) WebGL
+# buffer. Scaling of the 3D layer is handled separately by the game.
+ratio="GodotDisplayScreen.hidpi?window.devicePixelRatio||1:1"
+assert s.count(ratio)==1
+s=s.replace(ratio,"GodotDisplayScreen.hidpi?Math.min(window.devicePixelRatio||1,innerWidth*innerHeight<560000?2:1):1")
 p.write_text(s)
 p=dst/'index.manifest.json'
 m=json.loads(p.read_text())
-m.update(short_name='Snowball',orientation='landscape',scope='./',theme_color='#071834',display='standalone',id='./')
+m.update(short_name='Snowball',orientation='any',scope='./',theme_color='#071834',display='standalone',id='./')
 p.write_text(json.dumps(m,indent=2))
 p=dst/'index.html'
 s=p.read_text().replace('<title>Snowball</title>','''<title>Snowball</title>
-    <meta name="description" content="Bowl against ten heckling snowmen under the northern lights. Play Snowball free in your browser or on iPad.">
+    <meta name="description" content="Bowl against ten heckling snowmen under the northern lights. Play Snowball free in your browser, on iPhone or on iPad.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Snowball · Christmas bowling on Lake Superior">
     <meta property="og:description" content="Santa bowls. The snowmen heckle. Tap to play free.">
@@ -38,6 +43,7 @@ s=p.read_text().replace('<title>Snowball</title>','''<title>Snowball</title>
     <meta property="og:image:alt" content="Santa sends a green bowling ball down the ice toward three startled snowmen.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="apple-mobile-web-app-title" content="Snowball">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#071834">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">''')
@@ -47,12 +53,10 @@ s=s.replace('</style>','''body, #status {background:radial-gradient(ellipse at 5
 #status-progress {accent-color:#8eefdc; position:static; margin:22px auto; width:min(48vw,320px); height:10px;}
 #status-notice {max-width:560px;}
 #status h1 {font:italic 750 clamp(28px,6vh,57px) Georgia,serif; margin:12px auto 0; letter-spacing:-2px;}
-#portrait {display:none; pointer-events:none;}
-#canvas {touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
-@media (orientation:portrait){#portrait{display:block;position:fixed;bottom:9%;text-align:center;width:100%;color:#bcf6ea;font-size:clamp(13px,3vw,24px);}}
 </style>''')
 s=s.replace('<progress id="status-progress">','<h1>Snowball</h1>\n\t\t\t<progress id="status-progress">')
-s=s.replace('<noscript>', '<div id="portrait">Turn your screen sideways for a larger lane.</div><noscript>')
+s=s.replace("initial-scale=1.0","initial-scale=1.0, viewport-fit=cover")
+s=s.replace("<noscript>",Path(__file__).with_name("screen.html").read_text()+"<noscript>")
 p.write_text(s)
 (dst/'.nojekyll').touch()
 # Cache a coherent copy for subsequent offline starts, including navigations

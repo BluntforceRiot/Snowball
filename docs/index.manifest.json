@@ -19,7 +19,7 @@
     }
   ],
   "name": "Snowball",
-  "orientation": "landscape",
+  "orientation": "any",
   "start_url": "./index.html",
   "short_name": "Snowball",
   "scope": "./",

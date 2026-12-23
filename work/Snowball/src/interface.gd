@@ -26,10 +26,12 @@ var mouse:=Vector2.ZERO
 var t:=0.
 var bounds:=Vector2(1600,900)
 var cache:Dictionary={}
+var mobile:=preload("res://src/mobile_view.gd").new()
 
 
 func _ready()->void:
 	mouse_filter=Control.MOUSE_FILTER_IGNORE
+	mobile.setup(self)
 	swirl=_cloud(19)
 	specks=_cloud(148)
 	for f in [font,heavy]:
@@ -40,7 +42,8 @@ func _ready()->void:
 
 func animate(delta:float)->void:
 	t+=delta
-	mouse=get_local_mouse_position()
+	mobile.layout()
+	mouse=mobile.point(get_local_mouse_position())
 	var point:=hit(mouse)!=""
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND if point else Input.CURSOR_ARROW)
 	queue_redraw()
@@ -59,6 +62,8 @@ func hit(at:Vector2)->String:
 
 
 func over_lane(point:Vector2)->bool:
+	if mobile.compact:
+		return mobile.lane_zone.has_point(point) and hit(point)==""
 	return point.y>137 and point.y<bounds.y-135 and hit(point)==""
 
 
@@ -81,9 +86,14 @@ func label(value:String,c:Vector2,px:int,tint:=SNOW,face:Font=null,outline:=0,ed
 	var dims:=face.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,px)
 	var baseline:=c+Vector2(-dims.x*.5,(face.get_ascent(px)-face.get_descent(px))*.5)
 	baseline=baseline.round()
+	# In portrait, Godot normally rasterizes fonts at the 1600-wide canvas
+	# scale before our safe-area transform enlarges them. Sample the final size.
+	var density:=mobile.type_scale if mobile.compact else 0.
 	if outline>0:
-		draw_string_outline(face,baseline,value,HORIZONTAL_ALIGNMENT_LEFT,-1,px,outline,edge)
-	draw_string(face,baseline,value,HORIZONTAL_ALIGNMENT_LEFT,-1,px,tint)
+		draw_string_outline(face,baseline,value,HORIZONTAL_ALIGNMENT_LEFT,-1,px,outline,edge,
+			TextServer.JUSTIFICATION_WORD_BOUND|TextServer.JUSTIFICATION_KASHIDA,TextServer.DIRECTION_AUTO,TextServer.ORIENTATION_HORIZONTAL,density)
+	draw_string(face,baseline,value,HORIZONTAL_ALIGNMENT_LEFT,-1,px,tint,
+		TextServer.JUSTIFICATION_WORD_BOUND|TextServer.JUSTIFICATION_KASHIDA,TextServer.DIRECTION_AUTO,TextServer.ORIENTATION_HORIZONTAL,density)
 
 
 func sparkle(c:Vector2,r:float,tint:Color)->void:
@@ -144,7 +154,16 @@ func _draw()->void:
 	if game==null or not is_node_ready():
 		return
 	bounds=size
+	mobile.layout()
 	buttons.clear()
+	if mobile.compact:
+		mobile.draw()
+	else:
+		_desktop()
+	mobile.sync_fullscreen()
+
+
+func _desktop()->void:
 	var screen:String=game.screen
 	if screen=="locker":
 		_snow()
@@ -215,7 +234,8 @@ func _title(controls:bool)->void:
 	if game.best()>0:
 		label("Personal best   %d"%game.best(),Vector2(c.x,y+344),23,GOLD,heavy,6)
 	if OS.has_feature("web"):
-		icon("mute",Vector2(bounds.x-60,53),"mute")
+		icon("mute",Vector2(bounds.x-127,53),"mute")
+		icon("full",Vector2(bounds.x-60,53),"full")
 		return
 	var b:=Rect2(40,bounds.y-78,103,49)
 	buttons["quit"]=b
@@ -356,8 +376,7 @@ func _sheet(page:String)->void:
 		var settings:=[["mute","Sound",not game.audio.muted],["music","Music",game.audio.music_on],
 			["voices","Voices",game.audio.voices_on],["captions","Captions",game.audio.captions_on],
 			["family","Family voices",game.audio.family]]
-		if not OS.has_feature("web"):
-			settings.append(["full","Fullscreen",get_window().mode==Window.MODE_FULLSCREEN])
+		settings.append(["full","Full screen",mobile.fullscreen if OS.has_feature("web") else get_window().mode==Window.MODE_FULLSCREEN])
 		for i in range(settings.size()):
 			var s:Array=settings[i]
 			var ry:=y-190+i*(68 if settings.size()==5 else 57)
@@ -392,7 +411,10 @@ func _sheet(page:String)->void:
 		pill("settings",Rect2(x,y-57,494,61),"Settings")
 		pill("help",Rect2(x,y+32,494,61),"How to play")
 		pill("menu",Rect2(x,y+121,494,61),"End game")
-		label("Tap Resume to play" if OS.has_feature("web") else "Press Esc to resume",c+Vector2(0,245),20,ICE)
+		if OS.has_feature("web"):
+			pill("full",Rect2(x,y+209,494,61),mobile._full_label())
+		else:
+			label("Press Esc to resume",c+Vector2(0,245),20,ICE)
 		return
 	elif page=="finished":
 		var final_score:int=game.card.total()
